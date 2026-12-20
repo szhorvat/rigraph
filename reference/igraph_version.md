@@ -16,7 +16,7 @@ A character scalar, the igraph version string, with an attribute
 
 ## Related documentation in the C library
 
-[`version()`](https://igraph.org/c/html/0.10.17/igraph-Nongraph.html#igraph_version)
+[`version()`](https://igraph.org/c/html/1.0.1/igraph-Nongraph.html#igraph_version)
 
 ## Author
 
@@ -26,4 +26,6 @@ Gabor Csardi <csardi.gabor@gmail.com>
 
 ``` r
 igraph_version()
+#> R version: 2.99.99.9058
+#> C version: 1.0.1-414-gcec76114e
 ```

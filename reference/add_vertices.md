@@ -36,8 +36,8 @@ The graph, with the vertices (and attributes) added.
 
 ## Related documentation in the C library
 
-[`add_vertices()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_add_vertices),
-[`vcount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_vcount)
+[`add_vertices()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_add_vertices),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount)
 
 ## See also
 
@@ -80,7 +80,7 @@ g <- make_empty_graph() %>%
     4, 5
   ))
 g
-#> ── <igraph> ───────────────────────────────────────────────────────── 111de5c ──
+#> ── <igraph> ───────────────────────────────────────────────────────── e587fcf ──
 #> ℹ directed
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -90,7 +90,7 @@ g
 #> ── Edges ───────────────────────────────────────────────────────────────────────
 #> [1] 1 → 2  2 → 3  3 → 4  4 → 5 
 V(g)[[]]
-#> ── <vertex sequence> 5/5 · from 111de5c ────────────────────────────────────────
+#> ── <vertex sequence> 5/5 · from e587fcf ────────────────────────────────────────
 #>   color
 #> 1   red
 #> 2   red

@@ -34,9 +34,12 @@ edge.betweenness.community(
   attribute, then that attribute will be used. If `NULL` and no such
   attribute is present, then the edges will have equal weights. Set this
   to `NA` if the graph was a ‘weight’ edge attribute, but you don't want
-  to use it for community detection. Edge weights are used to calculate
-  weighted edge betweenness. This means that edges are interpreted as
-  distances, not as connection strengths.
+  to use it for community detection. Weights are connection strengths:
+  the algorithm removes the edge with the highest ratio of betweenness
+  to weight first, so that a heavy edge is removed later than a light
+  one of similar betweenness, and the modularity is weighted by them.
+  Before igraph 3.0.0, weights were path lengths; pass them as `lengths`
+  for that.
 
 - directed:
 
@@ -76,7 +79,7 @@ edge.betweenness.community(
 
 ## Related documentation in the C library
 
-[`vcount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_vcount),
-[`get_eids()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_edges)
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)

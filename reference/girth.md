@@ -50,7 +50,7 @@ of this function was done by Keith Briggs, thanks Keith.
 
 ## Related documentation in the C library
 
-[`vcount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_vcount)
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount)
 
 ## References
 
@@ -110,7 +110,7 @@ girth(g)
 #> [1] Inf
 #> 
 #> $circle
-#> ── <vertex sequence> 0/1000 · from 7500f4d ─────────────────────────────────────
+#> ── <vertex sequence> 0/1000 · from 2d6a0f1 ─────────────────────────────────────
 #> 
 
 # The worst case running time is for a ring
@@ -120,7 +120,7 @@ girth(g)
 #> [1] 100
 #> 
 #> $circle
-#> ── <vertex sequence> 100/100 · from 62d1187 ────────────────────────────────────
+#> ── <vertex sequence> 100/100 · from 99be354 ────────────────────────────────────
 #>   [1]  51  52  53  54  55  56  57  58  59  60  61  62  63  64  65  66  67  68
 #>  [19]  69  70  71  72  73  74  75  76  77  78  79  80  81  82  83  84  85  86
 #>  [37]  87  88  89  90  91  92  93  94  95  96  97  98  99 100   1   2   3   4
@@ -136,7 +136,7 @@ girth(g)
 #> [1] 10
 #> 
 #> $circle
-#> ── <vertex sequence> 10/1000 · from 2649fb4 ────────────────────────────────────
+#> ── <vertex sequence> 10/1000 · from b42630d ────────────────────────────────────
 #>  [1] 819 813 578 477 824 199  53 759 280 787
 #> 
 ```

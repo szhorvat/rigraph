@@ -29,8 +29,8 @@ A logical scalar, `TRUE` if edge `(v1, v2)` exists in the graph.
 
 ## Related documentation in the C library
 
-[`are_adjacent()`](https://igraph.org/c/html/0.10.17/igraph-Structural.html#igraph_are_adjacent),
-[`vcount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_vcount)
+[`are_adjacent()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_are_adjacent),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount)
 
 ## See also
 
@@ -54,7 +54,7 @@ Other structural queries:
 ``` r
 ug <- make_ring(10)
 ug
-#> ── <igraph> Ring graph ────────────────────────────────────────────── bbd51ef ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── 762a81e ──
 #> ℹ undirected
 #> ℹ 10 vertices · 10 edges
 #> 
@@ -71,7 +71,7 @@ are_adjacent(ug, 2, 1)
 
 dg <- make_ring(10, directed = TRUE)
 dg
-#> ── <igraph> Ring graph ────────────────────────────────────────────── aaa2602 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── eeaa806 ──
 #> ℹ directed
 #> ℹ 10 vertices · 10 edges
 #> 

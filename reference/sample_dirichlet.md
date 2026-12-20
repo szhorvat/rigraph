@@ -33,7 +33,7 @@ with given \\\alpha\\ parameter. The sample is drawn from
 
 ## Related documentation in the C library
 
-[`sample_dirichlet()`](https://igraph.org/c/html/0.10.17/igraph-Nongraph.html#igraph_sample_dirichlet)
+[`rng_sample_dirichlet()`](https://igraph.org/c/html/1.0.1/igraph-Nongraph.html#igraph_rng_sample_dirichlet)
 
 ## See also
 

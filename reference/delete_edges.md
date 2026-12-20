@@ -28,11 +28,11 @@ The graph, with the edges removed.
 
 ## Related documentation in the C library
 
-[`delete_edges()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_delete_edges),
-[`get_eids()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_ecount),
-[`vcount()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_vcount),
-[`edges()`](https://igraph.org/c/html/0.10.17/igraph-Basic.html#igraph_edges)
+[`delete_edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_delete_edges),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
 
 ## See also
 
@@ -68,7 +68,7 @@ Other functions for manipulating graph structure:
 g <- make_ring(10) %>%
   delete_edges(seq(1, 9, by = 2))
 g
-#> ── <igraph> Ring graph ────────────────────────────────────────────── f303d42 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── de9ee63 ──
 #> ℹ undirected
 #> ℹ 10 vertices · 5 edges
 #> 
@@ -81,7 +81,7 @@ g
 g <- make_ring(10) %>%
   delete_edges("10|1")
 g
-#> ── <igraph> Ring graph ────────────────────────────────────────────── 51202ed ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── d0de728 ──
 #> ℹ undirected
 #> ℹ 10 vertices · 9 edges
 #> 
@@ -94,7 +94,7 @@ g
 g <- make_ring(5)
 g <- delete_edges(g, get_edge_ids(g, c(1, 5, 4, 5)))
 g
-#> ── <igraph> Ring graph ────────────────────────────────────────────── 6f946c1 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── 0f7f344 ──
 #> ℹ undirected
 #> ℹ 5 vertices · 3 edges
 #> 

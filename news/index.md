@@ -1,5 +1,146 @@
 # Changelog
 
+## igraph 2.99.99.9058
+
+### Bug fixes
+
+- [`mst()`](https://r.igraph.org/reference/mst.md) no longer triggers
+  the
+  [`subgraph_from_edges()`](https://r.igraph.org/reference/subgraph.md)
+  argument-rename deprecation
+  ([\#3117](https://github.com/igraph/rigraph/issues/3117)).
+
+- [`igraph_version()`](https://r.igraph.org/reference/igraph_version.md)
+  returns its result visibly again
+  ([\#3033](https://github.com/igraph/rigraph/issues/3033),
+  [\#3104](https://github.com/igraph/rigraph/issues/3104)).
+
+#### series
+
+- Report a forward ready to cut over after a landing
+  ([\#3096](https://github.com/igraph/rigraph/issues/3096)).
+
+### Features
+
+- Breaking change:
+  [`cluster_edge_betweenness()`](https://r.igraph.org/reference/cluster_edge_betweenness.md)
+  treats `weights` as strengths and gains `lengths`
+  ([\#3083](https://github.com/igraph/rigraph/issues/3083),
+  [\#3103](https://github.com/igraph/rigraph/issues/3103)).
+
+### Documentation
+
+#### series
+
+- Bump the version after a landing as fledge allows, and keep fledge off
+  meanwhile ([\#3097](https://github.com/igraph/rigraph/issues/3097)).
+
+### Testing
+
+- Scrub the source location in the hub_and_authority_scores_impl()
+  snapshots ([\#3110](https://github.com/igraph/rigraph/issues/3110)).
+
+- Seed the LAD time.limit tests with igraph_local_seed() and use
+  algorithm ([\#3098](https://github.com/igraph/rigraph/issues/3098)).
+
+### Breaking changes
+
+- Breaking change:
+  [`cluster_edge_betweenness()`](https://r.igraph.org/reference/cluster_edge_betweenness.md)
+  treats `weights` as strengths and gains `lengths`
+  ([\#3083](https://github.com/igraph/rigraph/issues/3083),
+  [\#3103](https://github.com/igraph/rigraph/issues/3103)).
+
+## igraph 2.99.99.9057
+
+### Bug fixes
+
+- The bundled C library is now igraph 1.0.1-414-gcec76114e, with these
+  fixes:
+
+  - [`graph_from_adjacency_matrix()`](https://r.igraph.org/reference/graph_from_adjacency_matrix.md)
+    with a dense matrix, `mode = "plus"` and `diag = "twice"` creates as
+    many self-loops as the diagonal entry says, and with `weighted`
+    gives them the diagonal entry as weight. Previously, it created half
+    as many and rejected odd entries, or gave half the weight
+    (igraph/igraph#3118).
+
+  - [`spectrum()`](https://r.igraph.org/reference/spectrum.md),
+    [`embed_adjacency_matrix()`](https://r.igraph.org/reference/embed_adjacency_matrix.md)
+    and
+    [`embed_laplacian_matrix()`](https://r.igraph.org/reference/embed_laplacian_matrix.md)
+    count each self-loop of an undirected graph twice on the diagonal of
+    the adjacency matrix. Their results change for such graphs;
+    [`embed_laplacian_matrix()`](https://r.igraph.org/reference/embed_laplacian_matrix.md)
+    previously did not decompose the Laplacian.
+
+  - `write_graph(format = "dot")` quotes string attribute values such as
+    `"192.168.0.1"` or `"-abc"`, and `-Inf`, so that Graphviz can read
+    the file, and omits `NA` and `NaN` numeric attribute values. It
+    warns once per attribute, naming it, instead of once per vertex or
+    edge, when it converts a logical attribute to numbers or skips an
+    attribute of an unsupported type.
+
+  - [`make_graph()`](https://r.igraph.org/reference/make_graph.md) with
+    a named graph and `write_graph(format = "dot")` compare names and
+    keywords independently of the locale, for example in a Turkish
+    locale.
+
+## igraph 2.99.99.9056
+
+### Breaking changes
+
+- The bundled C library is now igraph 1.0 (1.0.1-396-gd97545e77),
+  replacing igraph 0.10. Exported functions keep their arguments and,
+  apart from the changes below, their results:
+
+  - Some randomized functions, such as
+    [`sample_islands()`](https://r.igraph.org/reference/sample_islands.md),
+    [`layout_with_gem()`](https://r.igraph.org/reference/layout_with_gem.md)
+    and
+    [`layout_with_dh()`](https://r.igraph.org/reference/layout_with_dh.md),
+    give different results than with igraph 0.10, even with the same
+    seed.
+
+  - [`graph_from_adjacency_matrix()`](https://r.igraph.org/reference/graph_from_adjacency_matrix.md)
+    and
+    [`graph_from_biadjacency_matrix()`](https://r.igraph.org/reference/graph_from_biadjacency_matrix.md)
+    create the edges of a dense matrix column by column instead of row
+    by row.
+
+  - [`cluster_infomap()`](https://r.igraph.org/reference/cluster_infomap.md)
+    uses the Infomap 2.8 implementation and can return different
+    partitions and code lengths.
+
+  - [`eigen_centrality()`](https://r.igraph.org/reference/eigen_centrality.md),
+    [`centr_eigen()`](https://r.igraph.org/reference/centr_eigen.md),
+    [`hits_scores()`](https://r.igraph.org/reference/hits_scores.md),
+    [`hub_score()`](https://r.igraph.org/reference/hub_score.md) and
+    [`authority_score()`](https://r.igraph.org/reference/hub_score.md)
+    warn when the scores are not meaningful: for graphs without edges or
+    with all-zero weights, for graphs that are not (strongly) connected,
+    and for undirected graphs passed to
+    [`hits_scores()`](https://r.igraph.org/reference/hits_scores.md).
+
+  - [`hits_scores()`](https://r.igraph.org/reference/hits_scores.md) on
+    a graph without edges returns an eigenvalue of 0 instead of `NaN`;
+    the scores remain 1.
+
+### Lifecycle
+
+- `hits_scores(normalized = FALSE)` is superseded: the C core always
+  scales the largest score to one, and the unit-length scaling is now
+  done in R, with unchanged results.
+
+### Chore
+
+- Make David Schoch the maintainer
+  ([\#3076](https://github.com/igraph/rigraph/issues/3076)).
+
+- Unflavor what the flavor reached after the seed, and land with the
+  series’ current version prefix
+  ([\#3080](https://github.com/igraph/rigraph/issues/3080)).
+
 ## igraph 2.99.99.9055
 
 ### Bug fixes

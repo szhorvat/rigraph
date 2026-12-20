@@ -45,7 +45,7 @@ the samples equal `radius`.
 
 ## Related documentation in the C library
 
-[`sample_sphere_surface()`](https://igraph.org/c/html/0.10.17/igraph-Nongraph.html#igraph_sample_sphere_surface)
+[`rng_sample_sphere_surface()`](https://igraph.org/c/html/1.0.1/igraph-Nongraph.html#igraph_rng_sample_sphere_surface)
 
 ## See also
 
