@@ -98,7 +98,7 @@ lpvs <- apply(lpvs, 2, function(x) {
 })
 g <- sample_dot_product(lpvs)
 g
-#> ── <igraph> ───────────────────────────────────────────────────────── 9d906a4 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── cb6db71 ──
 #> ℹ undirected
 #> ℹ 10 vertices · 31 edges
 #> 
@@ -112,7 +112,7 @@ g
 lpvs2 <- sample_sphere_surface(dim = 5, n = 20)
 g2 <- sample_dot_product(lpvs2)
 g2
-#> ── <igraph> ───────────────────────────────────────────────────────── a17e32d ──
+#> ── <igraph> ───────────────────────────────────────────────────────── def1926 ──
 #> ℹ undirected
 #> ℹ 20 vertices · 134 edges
 #> 
