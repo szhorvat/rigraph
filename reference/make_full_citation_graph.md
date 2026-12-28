@@ -58,7 +58,7 @@ Other deterministic constructors:
 
 ``` r
 print_all(make_full_citation_graph(10))
-#> ── <igraph> Full citation graph ───────────────────────────────────── dc85c00 ──
+#> ── <igraph> Full citation graph ───────────────────────────────────── 1a2d570 ──
 #> ℹ directed
 #> ℹ 10 vertices · 45 edges
 #> 
