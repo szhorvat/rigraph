@@ -144,12 +144,14 @@ Calculates cohesive blocks for objects of class \code{igraph}.
 Cohesive blocking is a method of determining hierarchical subsets of graph
 vertices based on their structural cohesion (or vertex connectivity). For a
 given graph \eqn{G}, a subset of its vertices \eqn{S\subset V(G)}{S} is said
-to be maximally \eqn{k}-cohesive if there is no superset of \eqn{S} with
-vertex connectivity greater than or equal to \eqn{k}. Cohesive blocking is a
-process through which, given a \eqn{k}-cohesive set of vertices, maximally
-\eqn{l}-cohesive subsets are recursively identified with \eqn{l>k}. Thus a
-hierarchy of vertex subsets is found, with the entire graph \eqn{G} at its
-root.
+to be maximally \eqn{k}-cohesive if the subgraph induced by \eqn{S} has
+vertex connectivity \eqn{k}, and there is no proper superset of \eqn{S} with
+vertex connectivity greater than or equal to \eqn{k}.
+Cohesive blocking is a process through which, given a \eqn{k}-cohesive set of
+vertices, maximally \eqn{l}-cohesive subsets are recursively identified with
+\eqn{l>k}.
+Thus a hierarchy of vertex subsets is found, with the entire graph \eqn{G} at
+its root.
 
 The function \code{cohesive_blocks()} implements cohesive blocking.  It
 returns a \code{cohesiveBlocks} object. \code{cohesiveBlocks} should be
@@ -162,6 +164,10 @@ it gives the number of blocks.
 The function \code{blocks()} returns the actual blocks stored in the
 \code{cohesiveBlocks} object. They are returned in a list of numeric
 vectors, each containing vertex IDs.
+The first block is always the entire graph, and each block comes after its
+parent in the hierarchy.
+Otherwise, the order of the blocks is not specified, and it may change between
+igraph versions.
 
 The function \code{graphs_from_cohesive_blocks()} is similar, but returns the blocks as
 (induced) subgraphs of the input graph. The various (graph, vertex and edge)
@@ -208,11 +214,11 @@ The generic function \code{\link[=print]{print()}} is also defined on \code{cohe
 objects and it is invoked automatically if the name of the
 \code{cohesiveBlocks} object is typed in. It produces an output like this:
 \preformatted{ Cohesive block structure:
-B-1 c 1, n 23
-'- B-2 c 2, n 14 oooooooo.. .o......oo ooo
-'- B-4 c 5, n  7 ooooooo... .......... ...
-'- B-3 c 2, n 10 ......o.oo o.oooooo.. ...
-'- B-5 c 3, n  4 ......o.oo o......... ...  }
+B-1         c 1, n 23
+'- B-2      c 2, n 10   ......o.oo o.oooooo.. ...
+   '- B-4   c 3, n  4   ......o.oo o......... ...
+'- B-3      c 2, n 14   oooooooo.. .o......oo ooo
+   '- B-5   c 5, n  7   ooooooo... .......... ...  }
 The left part shows the block structure, in this case for five
 blocks. The first block always corresponds to the whole graph, even if its
 cohesion is zero. Then cohesion of the block and the number of vertices in
@@ -275,7 +281,7 @@ campBlocks <- cohesive_blocks(camp)
 campBlocks
 
 plot(campBlocks, camp,
-  vertex.label = V(camp)$name, margin = -0.2,
+  vertex.label = V(camp)$name,
   vertex.shape = "rectangle", vertex.size = 24, vertex.size2 = 8,
   mark.border = 1, colbar = c(NA, NA, "cyan", "orange")
 )

@@ -80,3 +80,60 @@ test_that("cohesive blocks are printed correctly for any number of vertices", {
     cohesive_blocks(triangle_with_path(12))
   })
 })
+
+# ---- block structure ----------------------------------------------------
+
+# The order of sibling blocks is not specified, so blocks are compared as sets.
+expect_blocks <- function(blocks, cohesion, vertices) {
+  expect_setequal(
+    paste0(cohesion(blocks), ": ", lapply(blocks(blocks), format_ids)),
+    paste0(cohesion, ": ", lapply(vertices, format_ids))
+  )
+}
+
+format_ids <- function(x) {
+  paste(sort(as.integer(x)), collapse = " ")
+}
+
+test_that("cohesive_blocks() finds a block separated by several cut vertices", {
+  # A 4-cycle with a pendant vertex attached to two opposite vertices
+  g <- make_graph(
+    c(1, 2, 2, 3, 3, 4, 4, 1, 1, 5, 3, 6),
+    directed = FALSE
+  )
+  res <- cohesive_blocks(g)
+
+  expect_blocks(res, cohesion = c(1, 2), vertices = list(1:6, 1:4))
+  expect_equal(max_cohesion(res), c(2, 2, 2, 2, 1, 1))
+})
+
+test_that("cohesive_blocks() finds the maximal blocks of the karate club", {
+  g <- make_graph("Zachary")
+  res <- cohesive_blocks(g)
+
+  expect_blocks(
+    res,
+    cohesion = c(1, 2, 2, 3, 3, 4),
+    vertices = list(
+      1:34,
+      setdiff(1:34, c(5, 6, 7, 11, 12, 17)),
+      c(1, 5, 6, 7, 11, 17),
+      c(1:4, 8, 9, 14, 20, 24:26, 28:34),
+      c(1, 5, 6, 7, 11),
+      c(1:4, 8, 9, 14, 31, 33, 34)
+    )
+  )
+
+  # The first block is the root, and parents come before their children.
+  expect_equal(parent(res)[1], 0)
+  expect_true(all(parent(res) < seq_along(blocks(res))))
+
+  # The graph has cohesion 1, so the children of the root are its biconnected
+  # components, except for single edges.
+  components <- biconnected_components(g)$components
+  components <- components[lengths(components) > 2]
+  expect_setequal(
+    lapply(blocks(res)[parent(res) == 1], format_ids),
+    lapply(components, format_ids)
+  )
+})

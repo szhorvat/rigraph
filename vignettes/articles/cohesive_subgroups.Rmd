@@ -121,7 +121,7 @@ cohesion(blocks)
 plot(blocks, karate, layout = xy, vertex.size = 10, vertex.label.cex = 0.8)
 ```
 
-Computing cohesive blocks is much slower than computing k-cores, so use it on small and medium-sized networks.
+Computing cohesive blocks is much slower than computing k-cores, but it is feasible for sparse networks with a few thousand vertices.
 `biconnected_components()` and `articulation_points()` find the 2-cohesive groups, and the vertices that hold them together, much more quickly.
 
 ## Motifs
