@@ -72,7 +72,7 @@ Other trees:
 
 ``` r
 
-g <- make_tree(7, 2)
+g <- make_tree(7, 2, mode = "out")
 is_tree(g)
 #> [1] TRUE
 is_tree(g, details = TRUE)
@@ -80,7 +80,7 @@ is_tree(g, details = TRUE)
 #> [1] TRUE
 #> 
 #> $root
-#> ── <vertex sequence> 1/7 · from 465c0be ────────────────────────────────────────
+#> ── <vertex sequence> 1/7 · from 8057db4 ────────────────────────────────────────
 #> [1] 1
 #> 
 ```

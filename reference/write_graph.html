@@ -15,7 +15,7 @@ file formats. The recommended formats for data exchange are GraphML and GML."><m
 
     <a class="navbar-brand me-2" href="../index.html">igraph</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9061</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9066</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -94,8 +94,12 @@ to.</p></dd>
 <dt id="arg-format">format<a class="anchor" aria-label="anchor" href="#arg-format"></a></dt>
 <dd><p>Character string giving the file format. Right now
 <code>pajek</code>, <code>graphml</code>, <code>dot</code>, <code>gml</code>, <code>edgelist</code>,
-<code>lgl</code>, <code>ncol</code>, <code>leda</code> and <code>dimacs</code> are implemented. As of igraph 0.4
-this argument is case insensitive.</p></dd>
+<code>lgl</code>, <code>ncol</code>, <code>leda</code> and <code>dimacs</code> are implemented.
+This argument is case insensitive.
+If <code>format</code> is not given, it is guessed from the extension of <code>file</code>:
+<code>.graphml</code> is written as <code>graphml</code>, <code>.gml</code> as <code>gml</code> and <code>.net</code> as
+<code>pajek</code>, regardless of case.
+Any other file and a connection are written as <code>edgelist</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -104,7 +108,20 @@ this argument is case insensitive.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A `NULL“, invisibly.</p>
+    <p><code>NULL</code>, invisibly.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The GraphML, GML and DOT formats write all graph, vertex and edge
+attributes that are numeric, logical or character vectors.
+Factors are written as character.
+Missing values in character and factor attributes are written as the
+string <code>"NA"</code>.
+Numeric attributes with a class, such as <code>Date</code>, are written as their
+underlying numbers.
+Other attributes, such as lists, and graph attributes whose length is not
+one, such as a layout matrix stored by <code><a href="add_layout_.html">add_layout_()</a></code>, are skipped with a
+warning.</p>
     </div>
     <div class="section level2">
     <h2 id="edge-list-format">Edge list format<a class="anchor" aria-label="anchor" href="#edge-list-format"></a></h2>
@@ -169,10 +186,10 @@ Arc lines start with a and have three fields: the source vertex, the target vert
 In EDGE problems, there may be a node line (n) for each node. It specifies the node index and an
 integer node label. Nodes for which no explicit label was specified will use their index as label.
 In EDGE problems, each edge is specified as an edge line (e).</p><dl><dt>source</dt>
-<dd><p>Numeric ID of the source vertex.</p></dd>
+<dd><p>Numeric ID of the source vertex (one-based, like all vertex IDs in R).</p></dd>
 
 <dt>target</dt>
-<dd><p>Numeric ID of the target vertex.</p></dd>
+<dd><p>Numeric ID of the target vertex (one-based, like all vertex IDs in R).</p></dd>
 
 <dt>capacity</dt>
 <dd><p>The name of an edge attribute to use for edge capacities,
@@ -232,7 +249,7 @@ data exchange or archival.</p>
     </div>
     <div class="section level2">
     <h2 id="related-documentation-in-the-c-library">Related documentation in the C library<a class="anchor" aria-label="anchor" href="#related-documentation-in-the-c-library"></a></h2>
-    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_edgelist" class="external-link"><code>write_graph_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_pajek" class="external-link"><code>write_graph_pajek()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_graphml" class="external-link"><code>write_graph_graphml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_gml" class="external-link"><code>write_graph_gml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_dot" class="external-link"><code>write_graph_dot()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_leda" class="external-link"><code>write_graph_leda()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a></p>
+    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_edgelist" class="external-link"><code>write_graph_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_pajek" class="external-link"><code>write_graph_pajek()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_graphml" class="external-link"><code>write_graph_graphml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_gml" class="external-link"><code>write_graph_gml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_dot" class="external-link"><code>write_graph_dot()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_leda" class="external-link"><code>write_graph_leda()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between" class="external-link"><code>get_all_eids_between()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple" class="external-link"><code>count_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple" class="external-link"><code>has_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist" class="external-link"><code>get_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed" class="external-link"><code>is_directed()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a></p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

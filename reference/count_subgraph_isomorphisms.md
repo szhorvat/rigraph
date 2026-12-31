@@ -89,13 +89,21 @@ following extra arguments:
   to ignore these attributes, then supply `NULL` for both of these
   arguments.
 
+`vertex.color1` and `edge.color1` belong to `target`, and
+`vertex.color2` and `edge.color2` to `pattern`.
+
 ## Related documentation in the C library
 
 [`count_subisomorphisms_vf2()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_count_subisomorphisms_vf2),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -111,6 +119,7 @@ C. Solnon: AllDifferent-based Filtering for Subgraph Isomorphism,
 Other graph isomorphism:
 [`canonical_permutation()`](https://r.igraph.org/reference/canonical_permutation.md),
 [`count_isomorphisms()`](https://r.igraph.org/reference/count_isomorphisms.md),
+[`graph.subisomorphic.lad()`](https://r.igraph.org/reference/isomorphism_mapping.md),
 [`graph_from_isomorphism_class()`](https://r.igraph.org/reference/graph_from_isomorphism_class.md),
 [`isomorphic()`](https://r.igraph.org/reference/isomorphic.md),
 [`isomorphism_class()`](https://r.igraph.org/reference/isomorphism_class.md),

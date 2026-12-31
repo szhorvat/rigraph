@@ -27,7 +27,9 @@ graph_center(graph, ..., weights = NULL, mode = c("all", "out", "in", "total"))
   the graph has a `weight` edge attribute, then the attribute is used.
   If this is `NA` then no weights are used (even if the graph has a
   `weight` attribute). In a weighted graph, the length of a path is the
-  sum of the weights of its constituent edges.
+  sum of the weights of its constituent edges. See
+  [`is_weighted()`](https://r.igraph.org/reference/is_weighted.md) for
+  how igraph functions use `weights`.
 
 - mode:
 
@@ -45,10 +47,15 @@ The vertex IDs of the central vertices.
 ## Related documentation in the C library
 
 [`graph_center()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_graph_center),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
 
@@ -65,15 +72,15 @@ Other paths:
 ## Examples
 
 ``` r
-tree <- make_tree(100, 7)
-graph_center(tree)
-#> ── <vertex sequence> 2/100 · from 4fbf24e ──────────────────────────────────────
+tree <- make_tree(100, 7, mode = "out")
+graph_center(tree, mode = "all")
+#> ── <vertex sequence> 2/100 · from 06bf68a ──────────────────────────────────────
 #> [1] 1 2
 graph_center(tree, mode = "in")
-#> ── <vertex sequence> 1/100 · from 4fbf24e ──────────────────────────────────────
+#> ── <vertex sequence> 1/100 · from 06bf68a ──────────────────────────────────────
 #> [1] 1
 graph_center(tree, mode = "out")
-#> ── <vertex sequence> 85/100 · from 4fbf24e ─────────────────────────────────────
+#> ── <vertex sequence> 85/100 · from 06bf68a ─────────────────────────────────────
 #>  [1]  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34
 #> [20]  35  36  37  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53
 #> [39]  54  55  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72
@@ -83,11 +90,11 @@ graph_center(tree, mode = "out")
 # Without and with weights
 ring <- make_ring(10)
 graph_center(ring)
-#> ── <vertex sequence> 10/10 · from 989c62a ──────────────────────────────────────
+#> ── <vertex sequence> 10/10 · from 77d4300 ──────────────────────────────────────
 #>  [1]  1  2  3  4  5  6  7  8  9 10
 # Add weights
 E(ring)$weight <- seq_len(ecount(ring))
 graph_center(ring)
-#> ── <vertex sequence> 1/10 · from 989c62a ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from 77d4300 ───────────────────────────────────────
 #> [1] 7
 ```

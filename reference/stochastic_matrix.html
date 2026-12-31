@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">igraph</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9061</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9066</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,13 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">stochastic_matrix</span><span class="op">(</span><span class="va">graph</span>, <span class="va">...</span>, column_wise <span class="op">=</span> <span class="cn">FALSE</span>, sparse <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">stochastic_matrix</span><span class="op">(</span></span>
+<span>  <span class="va">graph</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  column_wise <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  sparse <span class="op">=</span> <span class="cn">NULL</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -79,6 +85,14 @@
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>These dots are for future extensions and must be empty.</p></dd>
+
+
+<dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
+<dd><p>Numeric vector giving edge weights, <code>NULL</code> or <code>NA</code>.
+If it is <code>NULL</code> (the default) and the graph has a <code>weight</code> edge attribute,
+then that attribute is used.
+Set this to <code>NA</code> to ignore the <code>weight</code> edge attribute.
+With weights, \(M\) is the weighted adjacency matrix.</p></dd>
 
 
 <dt id="arg-column-wise">column_wise<a class="anchor" aria-label="anchor" href="#arg-column-wise"></a></dt>
@@ -108,7 +122,7 @@ matrices are defined in a symmetric way.</p>
     </div>
     <div class="section level2">
     <h2 id="related-documentation-in-the-c-library">Related documentation in the C library<a class="anchor" aria-label="anchor" href="#related-documentation-in-the-c-library"></a></h2>
-    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_stochastic" class="external-link"><code>get_stochastic()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_stochastic_sparse" class="external-link"><code>get_stochastic_sparse()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a></p>
+    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_stochastic" class="external-link"><code>get_stochastic()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_stochastic_sparse" class="external-link"><code>get_stochastic_sparse()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between" class="external-link"><code>get_all_eids_between()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple" class="external-link"><code>count_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple" class="external-link"><code>has_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist" class="external-link"><code>get_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed" class="external-link"><code>is_directed()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

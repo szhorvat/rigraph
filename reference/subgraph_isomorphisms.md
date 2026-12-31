@@ -42,10 +42,11 @@ subgraph_isomorphisms(
   provided, the function should accept two arguments: `map12` (integer
   vector mapping vertex IDs from pattern to target, 1-based indexing)
   and `map21` (integer vector mapping vertex IDs from target to pattern,
-  1-based indexing). The function should return `FALSE` to continue the
-  search or `TRUE` to stop it. If `NULL` (the default), all
-  subisomorphisms are collected and returned as a list. Only supported
-  for `algorithm = "vf2"`.
+  1-based indexing, with 0 for target vertices outside the mapped
+  subgraph). The function should return `FALSE` to continue the search
+  or `TRUE` to stop it. If `NULL` (the default), all subisomorphisms are
+  collected and returned as a list. Only supported for
+  `algorithm = "vf2"`.
 
   **Important limitation:** Callback functions must NOT call any igraph
   functions (including simple queries like
@@ -63,7 +64,9 @@ subgraph_isomorphisms(
 
 If `callback` is `NULL`, returns a list of vertex sequences,
 corresponding to all mappings from the pattern graph to the target
-graph. If `callback` is provided, returns `NULL` invisibly.
+graph: the `i`-th element of each is the vertex of `target` that vertex
+`i` of `pattern` maps to, the same mapping as `map12` in the callback.
+If `callback` is provided, returns `NULL` invisibly.
 
 ## ‘lad’ method
 
@@ -109,13 +112,21 @@ following extra arguments:
   to ignore these attributes, then supply `NULL` for both of these
   arguments.
 
+`vertex.color1` and `edge.color1` belong to `target`, and
+`vertex.color2` and `edge.color2` to `pattern`.
+
 ## Related documentation in the C library
 
 [`get_subisomorphisms_vf2_callback()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_get_subisomorphisms_vf2_callback),
 [`get_subisomorphisms_vf2()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_get_subisomorphisms_vf2),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
@@ -124,6 +135,7 @@ Other graph isomorphism:
 [`canonical_permutation()`](https://r.igraph.org/reference/canonical_permutation.md),
 [`count_isomorphisms()`](https://r.igraph.org/reference/count_isomorphisms.md),
 [`count_subgraph_isomorphisms()`](https://r.igraph.org/reference/count_subgraph_isomorphisms.md),
+[`graph.subisomorphic.lad()`](https://r.igraph.org/reference/isomorphism_mapping.md),
 [`graph_from_isomorphism_class()`](https://r.igraph.org/reference/graph_from_isomorphism_class.md),
 [`isomorphic()`](https://r.igraph.org/reference/isomorphic.md),
 [`isomorphism_class()`](https://r.igraph.org/reference/isomorphism_class.md),

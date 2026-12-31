@@ -43,6 +43,7 @@ Other graph isomorphism:
 [`canonical_permutation()`](https://r.igraph.org/reference/canonical_permutation.md),
 [`count_isomorphisms()`](https://r.igraph.org/reference/count_isomorphisms.md),
 [`count_subgraph_isomorphisms()`](https://r.igraph.org/reference/count_subgraph_isomorphisms.md),
+[`graph.subisomorphic.lad()`](https://r.igraph.org/reference/isomorphism_mapping.md),
 [`graph_from_isomorphism_class()`](https://r.igraph.org/reference/graph_from_isomorphism_class.md),
 [`isomorphic()`](https://r.igraph.org/reference/isomorphic.md),
 [`isomorphisms()`](https://r.igraph.org/reference/isomorphisms.md),
@@ -53,8 +54,8 @@ Other graph isomorphism:
 
 ``` r
 # create some non-isomorphic graphs
-g1 <- graph_from_isomorphism_class(3, 10)
-g2 <- graph_from_isomorphism_class(3, 11)
+g1 <- graph_from_isomorphism_class(3, 10, directed = TRUE)
+g2 <- graph_from_isomorphism_class(3, 11, directed = TRUE)
 isomorphism_class(g1)
 #> [1] 10
 isomorphism_class(g2)

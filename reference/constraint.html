@@ -15,7 +15,7 @@ vertex."><meta property="og:image" content="https://r.igraph.org/logo.png"></hea
 
     <a class="navbar-brand me-2" href="../index.html">igraph</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9061</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9066</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,7 +92,8 @@ The default <code>NULL</code> selects all vertices.</p></dd>
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
 <dd><p>The weights of the edges. If this is <code>NULL</code> and there is
 a <code>weight</code> edge attribute this is used. If there is no such edge
-attribute all edges will have the same weight.</p></dd>
+attribute all edges will have the same weight.
+Set this to <code>NA</code> to ignore the <code>weight</code> edge attribute.</p></dd>
 
 
 <dt id="arg-nodes">nodes<a class="anchor" aria-label="anchor" href="#arg-nodes"></a></dt>
@@ -119,7 +120,7 @@ graph adjacency matrix. For isolated vertices, constraint is undefined.</p>
     </div>
     <div class="section level2">
     <h2 id="related-documentation-in-the-c-library">Related documentation in the C library<a class="anchor" aria-label="anchor" href="#related-documentation-in-the-c-library"></a></h2>
-    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_constraint" class="external-link"><code>constraint()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a></p>
+    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_constraint" class="external-link"><code>constraint()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between" class="external-link"><code>get_all_eids_between()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple" class="external-link"><code>count_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple" class="external-link"><code>has_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist" class="external-link"><code>get_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed" class="external-link"><code>is_directed()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a></p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -166,9 +167,9 @@ and Gabor Csardi <a href="mailto:csardi.gabor@gmail.com">csardi.gabor@gmail.com<
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="sample_gnp.html">sample_gnp</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">5</span> <span class="op">/</span> <span class="fl">20</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">constraint</span><span class="op">(</span><span class="va">g</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 0.3580729 0.2582986 0.3077257 0.2836111 0.2619361 0.4029707 0.2479861</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] 0.2151259 0.2933025       NaN 0.3196306 0.2417978 0.5000000 0.5000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] 0.2610552 0.1966916 0.3923611 0.3661024 0.2138487 0.6566840</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 0.2500000 0.3333333 0.3077257 0.1852009 0.3333333 0.3333333 0.2325781</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] 0.3077257 0.2500000 0.3333333 0.3333333 0.2500000 0.1979167 0.2592009</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] 0.3333333 1.0000000 0.2628898 0.3333333 0.2349206 0.2592009</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

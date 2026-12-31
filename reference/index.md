@@ -376,12 +376,12 @@
   particularly useful with force-directed layouts such as
   [`layout_with_fr()`](https://r.igraph.org/reference/layout_with_fr.md).
 
-- [`scale_vertex_color()`](https://r.igraph.org/reference/scale_vertex_color.md)
-  [`scale_edge_color()`](https://r.igraph.org/reference/scale_vertex_color.md)
+- [`vertex_color_scale()`](https://r.igraph.org/reference/vertex_color_scale.md)
+  [`edge_color_scale()`](https://r.igraph.org/reference/vertex_color_scale.md)
   : Map data to vertex or edge colours with an automatic legend
 
-- [`scale_vertex_size()`](https://r.igraph.org/reference/scale_vertex_size.md)
-  [`scale_edge_width()`](https://r.igraph.org/reference/scale_vertex_size.md)
+- [`vertex_size_scale()`](https://r.igraph.org/reference/vertex_size_scale.md)
+  [`edge_width_scale()`](https://r.igraph.org/reference/vertex_size_scale.md)
   : Map data to vertex sizes or edge widths with an automatic legend
 
 - [`label_top()`](https://r.igraph.org/reference/label_top.md) : Keep
@@ -997,6 +997,11 @@
   Decide if two graphs are isomorphic
 - [`isomorphism_class()`](https://r.igraph.org/reference/isomorphism_class.md)
   : Isomorphism class of a graph
+- [`graph.subisomorphic.lad()`](https://r.igraph.org/reference/isomorphism_mapping.md)
+  [`graph.isomorphic.bliss()`](https://r.igraph.org/reference/isomorphism_mapping.md)
+  [`graph.isomorphic.vf2()`](https://r.igraph.org/reference/isomorphism_mapping.md)
+  [`graph.subisomorphic.vf2()`](https://r.igraph.org/reference/isomorphism_mapping.md)
+  : Isomorphism tests that also return a mapping
 - [`isomorphisms()`](https://r.igraph.org/reference/isomorphisms.md) :
   Calculate all isomorphic mappings between the vertices of two graphs
 - [`subgraph_isomorphic()`](https://r.igraph.org/reference/subgraph_isomorphic.md)

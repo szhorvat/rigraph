@@ -17,7 +17,7 @@ consistent API."><meta property="og:image" content="https://r.igraph.org/logo.pn
 
     <a class="navbar-brand me-2" href="../index.html">igraph</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9061</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9066</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,9 +93,17 @@ the file name or URI.</p></dd>
 <dt id="arg-format">format<a class="anchor" aria-label="anchor" href="#arg-format"></a></dt>
 <dd><p>Character constant giving the file format. Right now
 <code>edgelist</code>, <code>pajek</code>, <code>ncol</code>, <code>lgl</code>, <code>graphml</code>,
-<code>dimacs</code>, <code>graphdb</code>, <code>gml</code> and <code>dl</code> are supported,
-the default is <code>edgelist</code>. As of igraph 0.4 this argument is case
-insensitive.</p></dd>
+<code>dimacs</code>, <code>graphdb</code>, <code>gml</code> and <code>dl</code> are supported.
+This argument is case insensitive.
+If <code>format</code> is not given, it is guessed from the extension of <code>file</code>:
+<code>.graphml</code> is read as <code>graphml</code>, <code>.gml</code> as <code>gml</code>, <code>.net</code> as <code>pajek</code>
+and <code>.dl</code> as <code>dl</code>, regardless of case.
+Any other file and a connection are read as <code>edgelist</code>.
+Compressed files, such as <code>.graphml.gz</code>, are not recognised:
+decompress them first.
+URLs with a query string, such as <code>https://example.com/x.graphml?raw=1</code>,
+are not recognised either and are read as <code>edgelist</code>:
+pass <code>format</code> explicitly.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -104,7 +112,7 @@ insensitive.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="related-documentation-in-the-c-library">Related documentation in the C library<a class="anchor" aria-label="anchor" href="#related-documentation-in-the-c-library"></a></h2>
-    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_pajek" class="external-link"><code>read_graph_pajek()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_graphml" class="external-link"><code>read_graph_graphml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_gml" class="external-link"><code>read_graph_gml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_dl" class="external-link"><code>read_graph_dl()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_graphdb" class="external-link"><code>read_graph_graphdb()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a></p>
+    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_edgelist" class="external-link"><code>read_graph_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_ncol" class="external-link"><code>read_graph_ncol()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_lgl" class="external-link"><code>read_graph_lgl()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_pajek" class="external-link"><code>read_graph_pajek()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_graphml" class="external-link"><code>read_graph_graphml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_gml" class="external-link"><code>read_graph_gml()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_dl" class="external-link"><code>read_graph_dl()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_graphdb" class="external-link"><code>read_graph_graphdb()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges" class="external-link"><code>edges()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between" class="external-link"><code>get_all_eids_between()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple" class="external-link"><code>count_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids" class="external-link"><code>get_eids()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple" class="external-link"><code>has_multiple()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist" class="external-link"><code>get_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed" class="external-link"><code>is_directed()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount" class="external-link"><code>ecount()</code></a></p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

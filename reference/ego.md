@@ -148,7 +148,11 @@ vertices in its neighborhood.
 ## Related documentation in the C library
 
 [`connect_neighborhood()`](https://igraph.org/c/html/1.0.1/igraph-Operators.html#igraph_connect_neighborhood),
-[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount)
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`neighborhood_size()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_neighborhood_size),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`neighborhood()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_neighborhood),
+[`neighborhood_graphs()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_neighborhood_graphs)
 
 ## See also
 
@@ -232,82 +236,82 @@ neighborhood_size(g, order = 2, 1:3)
 
 ego(g, order = 0, 1:3)
 #> [[1]]
-#> ── <vertex sequence> 1/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from a16d37d ───────────────────────────────────────
 #> [1] 1
 #> 
 #> [[2]]
-#> ── <vertex sequence> 1/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from a16d37d ───────────────────────────────────────
 #> [1] 2
 #> 
 #> [[3]]
-#> ── <vertex sequence> 1/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from a16d37d ───────────────────────────────────────
 #> [1] 3
 #> 
 ego(g, order = 1, 1:3)
 #> [[1]]
-#> ── <vertex sequence> 3/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 3/10 · from a16d37d ───────────────────────────────────────
 #> [1]  1  2 10
 #> 
 #> [[2]]
-#> ── <vertex sequence> 3/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 3/10 · from a16d37d ───────────────────────────────────────
 #> [1] 2 1 3
 #> 
 #> [[3]]
-#> ── <vertex sequence> 3/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 3/10 · from a16d37d ───────────────────────────────────────
 #> [1] 3 2 4
 #> 
 ego(g, order = 2, 1:3)
 #> [[1]]
-#> ── <vertex sequence> 5/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from a16d37d ───────────────────────────────────────
 #> [1]  1  2 10  3  9
 #> 
 #> [[2]]
-#> ── <vertex sequence> 5/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from a16d37d ───────────────────────────────────────
 #> [1]  2  1  3 10  4
 #> 
 #> [[3]]
-#> ── <vertex sequence> 5/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from a16d37d ───────────────────────────────────────
 #> [1] 3 2 4 1 5
 #> 
 
 # neighborhood() is an alias of ego()
 neighborhood(g, order = 0, 1:3)
 #> [[1]]
-#> ── <vertex sequence> 1/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from a16d37d ───────────────────────────────────────
 #> [1] 1
 #> 
 #> [[2]]
-#> ── <vertex sequence> 1/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from a16d37d ───────────────────────────────────────
 #> [1] 2
 #> 
 #> [[3]]
-#> ── <vertex sequence> 1/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 1/10 · from a16d37d ───────────────────────────────────────
 #> [1] 3
 #> 
 neighborhood(g, order = 1, 1:3)
 #> [[1]]
-#> ── <vertex sequence> 3/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 3/10 · from a16d37d ───────────────────────────────────────
 #> [1]  1  2 10
 #> 
 #> [[2]]
-#> ── <vertex sequence> 3/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 3/10 · from a16d37d ───────────────────────────────────────
 #> [1] 2 1 3
 #> 
 #> [[3]]
-#> ── <vertex sequence> 3/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 3/10 · from a16d37d ───────────────────────────────────────
 #> [1] 3 2 4
 #> 
 neighborhood(g, order = 2, 1:3)
 #> [[1]]
-#> ── <vertex sequence> 5/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from a16d37d ───────────────────────────────────────
 #> [1]  1  2 10  3  9
 #> 
 #> [[2]]
-#> ── <vertex sequence> 5/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from a16d37d ───────────────────────────────────────
 #> [1]  2  1  3 10  4
 #> 
 #> [[3]]
-#> ── <vertex sequence> 5/10 · from b620b1e ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from a16d37d ───────────────────────────────────────
 #> [1] 3 2 4 1 5
 #> 
 
@@ -315,7 +319,7 @@ neighborhood(g, order = 2, 1:3)
 V(g)$name <- c("a", "b", "c", "d", "e", "f", "g", "h", "i", "j")
 make_ego_graph(g, order = 2, 1:3)
 #> [[1]]
-#> ── <igraph> Ring graph ────────────────────────────────────────────── d48d7e9 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── 895a4e4 ──
 #> ℹ undirected · named
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -327,7 +331,7 @@ make_ego_graph(g, order = 2, 1:3)
 #> [1] a ─ b  b ─ c  a ─ j  i ─ j 
 #> 
 #> [[2]]
-#> ── <igraph> Ring graph ────────────────────────────────────────────── 3aff146 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── 2d6a4c2 ──
 #> ℹ undirected · named
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -339,7 +343,7 @@ make_ego_graph(g, order = 2, 1:3)
 #> [1] a ─ b  b ─ c  c ─ d  a ─ j 
 #> 
 #> [[3]]
-#> ── <igraph> Ring graph ────────────────────────────────────────────── 73125c2 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── e3c81d4 ──
 #> ℹ undirected · named
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -353,7 +357,7 @@ make_ego_graph(g, order = 2, 1:3)
 # make_neighborhood_graph() is an alias of make_ego_graph()
 make_neighborhood_graph(g, order = 2, 1:3)
 #> [[1]]
-#> ── <igraph> Ring graph ────────────────────────────────────────────── be2c320 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── 870e6fc ──
 #> ℹ undirected · named
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -365,7 +369,7 @@ make_neighborhood_graph(g, order = 2, 1:3)
 #> [1] a ─ b  b ─ c  a ─ j  i ─ j 
 #> 
 #> [[2]]
-#> ── <igraph> Ring graph ────────────────────────────────────────────── 5a0e5c5 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── 95e18a9 ──
 #> ℹ undirected · named
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -377,7 +381,7 @@ make_neighborhood_graph(g, order = 2, 1:3)
 #> [1] a ─ b  b ─ c  c ─ d  a ─ j 
 #> 
 #> [[3]]
-#> ── <igraph> Ring graph ────────────────────────────────────────────── ca05c16 ──
+#> ── <igraph> Ring graph ────────────────────────────────────────────── e8e84b0 ──
 #> ℹ undirected · named
 #> ℹ 5 vertices · 4 edges
 #> 

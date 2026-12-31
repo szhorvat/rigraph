@@ -8,7 +8,13 @@ containing the (symbolic) edge list and edge/vertex attributes.
 ``` r
 as_data_frame(x, what = c("edges", "vertices", "both"))
 
-graph_from_data_frame(d, directed = TRUE, ..., vertices = NULL)
+graph_from_data_frame(
+  d,
+  directed = TRUE,
+  ...,
+  vertices = NULL,
+  vertex_ids = FALSE
+)
 ```
 
 ## Arguments
@@ -24,9 +30,10 @@ graph_from_data_frame(d, directed = TRUE, ..., vertices = NULL)
 
 - d:
 
-  A data frame containing a symbolic edge list in the first two columns.
-  Additional columns are considered as edge attributes. Since version
-  0.7 this argument is coerced to a data frame with `as.data.frame`.
+  A data frame containing a symbolic edge list in the first two columns,
+  or numeric vertex IDs if `vertex_ids` is `TRUE`. Additional columns
+  are considered as edge attributes. Since version 0.7 this argument is
+  coerced to a data frame with `as.data.frame`.
 
 - directed:
 
@@ -41,6 +48,11 @@ graph_from_data_frame(d, directed = TRUE, ..., vertices = NULL)
   A data frame with vertex metadata, or `NULL`. See details below. Since
   version 0.7 this argument is coerced to a data frame with
   `as.data.frame`, if not `NULL`.
+
+- vertex_ids:
+
+  Logical, whether the first two columns of `d` contain numeric vertex
+  IDs rather than symbolic vertex names. See details below.
 
 ## Value
 
@@ -64,6 +76,25 @@ vertex names, this will be added to the graphs as the ‘`name`’ vertex
 attribute. Other columns will be added as additional vertex attributes.
 If `vertices` is not `NULL` then the symbolic edge list given in `d` is
 checked to contain only vertex names listed in `vertices`.
+
+If `vertex_ids` is `TRUE`, the first two columns of the edge data frame
+`d` are interpreted as numeric vertex IDs instead of symbolic vertex
+names. In this case:
+
+- The IDs must be positive whole numbers.
+
+- Row `i` of `vertices` describes the vertex with ID `i`, so `vertices`
+  needs at least as many rows as the largest ID in `d`. Vertices without
+  edges are kept.
+
+- All columns of `vertices` are added as vertex attributes. No ‘`name`’
+  attribute is created unless `vertices` has a `name` column.
+
+- If `vertices` is `NULL`, the number of vertices is the largest vertex
+  ID in `d`.
+
+This is the inverse of `as_data_frame(what = "both")` for graphs without
+vertex names.
 
 Typically, the data frames are exported from some spreadsheet software
 like Excel and are imported into R via
@@ -108,10 +139,15 @@ attributes can.
 
 [`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`add_edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_add_edges),
 [`add_vertices()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_add_vertices),
 [`empty()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_empty),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
@@ -169,7 +205,7 @@ relations <- data.frame(
 )
 g <- graph_from_data_frame(relations, directed = TRUE, vertices = actors)
 print(g, e = TRUE, v = TRUE)
-#> ── <igraph> ───────────────────────────────────────────────────────── b5cad27 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── a93d008 ──
 #> ℹ directed · named
 #> ℹ 5 vertices · 6 edges
 #> 
@@ -197,4 +233,18 @@ as_data_frame(g, what = "edges")
 #> 4     David Alice     FALSE          2      4
 #> 5     David   Bob     FALSE          1      2
 #> 6 Esmeralda Alice      TRUE          1      3
+
+## Round trip for a graph without vertex names,
+## including the isolated vertex 5
+g2 <- make_graph(c(1, 2, 2, 3, 3, 4, 4, 1), n = 5, directed = FALSE)
+V(g2)$color <- c("red", "green", "blue", "red", "green")
+df <- as_data_frame(g2, what = "both")
+g3 <- graph_from_data_frame(
+  df$edges,
+  directed = FALSE,
+  vertices = df$vertices,
+  vertex_ids = TRUE
+)
+identical_graphs(g2, g3)
+#> [1] TRUE
 ```

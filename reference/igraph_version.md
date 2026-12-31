@@ -26,6 +26,6 @@ Gabor Csardi <csardi.gabor@gmail.com>
 
 ``` r
 igraph_version()
-#> R version: 2.99.99.9061
-#> C version: 1.0.1-424-g33e045c61
+#> R version: 2.99.99.9066
+#> C version: 1.0.1-572-g42c54e925
 ```

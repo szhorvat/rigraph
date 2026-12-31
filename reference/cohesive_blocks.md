@@ -265,10 +265,14 @@ graph, showing one or more cohesive blocks in it.
 [`write_graph_gml()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_gml),
 [`write_graph_dot()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_dot),
 [`write_graph_leda()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_write_graph_leda),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed)
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -307,33 +311,33 @@ mwBlocks <- cohesive_blocks(mw)
 mwBlocks
 #> Cohesive block structure:
 #> B-1         c 1, n 23
-#> '- B-2      c 2, n 14   oooooooo.. .o......oo ooo 
-#>    '- B-4   c 5, n  7   ooooooo... .......... ... 
-#> '- B-3      c 2, n 10   ......o.oo o.oooooo.. ... 
-#>    '- B-5   c 3, n  4   ......o.oo o......... ... 
+#> '- B-2      c 2, n 10   ......o.oo o.oooooo.. ... 
+#>    '- B-4   c 3, n  4   ......o.oo o......... ... 
+#> '- B-3      c 2, n 14   oooooooo.. .o......oo ooo 
+#>    '- B-5   c 5, n  7   ooooooo... .......... ... 
 blocks(mwBlocks)
 #> [[1]]
-#> ── <vertex sequence> 23/23 · named · from 64fba2a ──────────────────────────────
+#> ── <vertex sequence> 23/23 · named · from 4012077 ──────────────────────────────
 #>  [1] 1  2  3  4  5  6  7  21 8  11 14 19 9  10 12 13 16 15 17 18 20 22 23
 #> 
 #> [[2]]
-#> ── <vertex sequence> 14/23 · named · from 64fba2a ──────────────────────────────
-#>  [1] 1  2  3  4  5  6  7  21 19 17 18 20 22 23
-#> 
-#> [[3]]
-#> ── <vertex sequence> 10/23 · named · from 64fba2a ──────────────────────────────
+#> ── <vertex sequence> 10/23 · named · from 4012077 ──────────────────────────────
 #>  [1] 7  8  11 14 9  10 12 13 16 15
 #> 
-#> [[4]]
-#> ── <vertex sequence> 7/23 · named · from 64fba2a ───────────────────────────────
-#> [1] 1 2 3 4 5 6 7
+#> [[3]]
+#> ── <vertex sequence> 14/23 · named · from 4012077 ──────────────────────────────
+#>  [1] 1  2  3  4  5  6  7  21 19 17 18 20 22 23
 #> 
-#> [[5]]
-#> ── <vertex sequence> 4/23 · named · from 64fba2a ───────────────────────────────
+#> [[4]]
+#> ── <vertex sequence> 4/23 · named · from 4012077 ───────────────────────────────
 #> [1] 7  8  11 14
 #> 
+#> [[5]]
+#> ── <vertex sequence> 7/23 · named · from 4012077 ───────────────────────────────
+#> [1] 1 2 3 4 5 6 7
+#> 
 cohesion(mwBlocks)
-#> [1] 1 2 2 5 3
+#> [1] 1 2 2 3 5
 
 # Save results in a Pajek file
 file <- tempfile(fileext = ".paj")
@@ -365,9 +369,9 @@ campBlocks <- cohesive_blocks(camp)
 campBlocks
 #> Cohesive block structure:
 #> B-1      c 2, n 18
-#> '- B-2   c 3, n  4   oooo...... ........ 
-#> '- B-3   c 3, n  5   ....ooooo. ........ 
-#> '- B-4   c 3, n  6   .........o ooooo... 
+#> '- B-2   c 3, n  5   ....ooooo. ........ 
+#> '- B-3   c 3, n  6   .........o ooooo... 
+#> '- B-4   c 3, n  4   oooo...... ........ 
 
 plot(campBlocks, camp,
   vertex.label = V(camp)$name, margin = -0.2,

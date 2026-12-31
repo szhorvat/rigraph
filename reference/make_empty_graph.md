@@ -55,12 +55,12 @@ Other deterministic constructors:
 ## Examples
 
 ``` r
-make_empty_graph(n = 10)
-#> ── <igraph> ───────────────────────────────────────────────────────── e4ca71b ──
+make_empty_graph(n = 10, directed = TRUE)
+#> ── <igraph> ───────────────────────────────────────────────────────── 6cafe2f ──
 #> ℹ directed
 #> ℹ 10 vertices · 0 edges
 make_empty_graph(n = 5, directed = FALSE)
-#> ── <igraph> ───────────────────────────────────────────────────────── 30f2db6 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 557a09d ──
 #> ℹ undirected
 #> ℹ 5 vertices · 0 edges
 ```

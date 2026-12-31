@@ -87,26 +87,31 @@ changed to improve consistency with the underlying C library.
 
 [`random_walk()`](https://igraph.org/c/html/1.0.1/igraph-Visitors.html#igraph_random_walk),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist)
 
 ## Examples
 
 ``` r
 ## Stationary distribution of a Markov chain
 g <- make_ring(10, directed = TRUE) %u%
-  make_star(11, center = 11) + edge(11, 1)
+  make_star(11, center = 11, mode = "in") + edge(11, 1)
 
-ec <- eigen_centrality(g, directed = TRUE)$vector
+ec <- eigen_centrality(g, mode = "out")$vector
 pg <- page_rank(g, damping = 0.999)$vector
 w <- random_walk(g, start = 1, steps = 10000)
 
 ## These are similar, but not exactly the same
 cor(table(w), ec)
-#> [1] 0.9620929
+#> [1] 0.9619896
 
 ## But these are (almost) the same
 cor(table(w), pg)
-#> [1] 0.9999708
+#> [1] 0.9999564
 ```

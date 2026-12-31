@@ -33,7 +33,8 @@ cluster_infomap(
   edges in the graph. By default (`NULL`) the ‘`weight`’ edge attribute
   is used as weights. If it is not present, then all edges are
   considered to have the same weight. Larger edge weights correspond to
-  stronger connections.
+  stronger connections. Set this to `NA` to ignore the `weight` edge
+  attribute.
 
 - vertex_weights:
 
@@ -69,9 +70,14 @@ Please see the details of this method in the references given below.
 
 [`community_infomap()`](https://igraph.org/c/html/1.0.1/igraph-Community.html#igraph_community_infomap),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 

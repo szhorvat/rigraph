@@ -23,8 +23,8 @@ Constructor modifiers (and related functions):
 ## Examples
 
 ``` r
-sample_(pa(10, m = 3, algorithm = "bag"))
-#> ── <igraph> Barabasi graph ────────────────────────────────────────── 925cd14 ──
+sample_(pa(10, m = 3, algorithm = "bag", directed = TRUE))
+#> ── <igraph> Barabasi graph ────────────────────────────────────────── e1e2f48 ──
 #> ℹ directed
 #> ℹ 10 vertices · 27 edges
 #> 
@@ -35,8 +35,8 @@ sample_(pa(10, m = 3, algorithm = "bag"))
 #>  [1] 2 → 1   2 → 1   2 → 1   3 → 1   3 → 1   3 → 2   4 → 1   4 → 1   4 → 1  
 #> [10] 5 → 1   5 → 1   5 → 1   6 → 1   6 → 1   6 → 2   7 → 1   7 → 1   7 → 1  
 #> [19] 8 → 2   8 → 1   8 → 1   9 → 1   9 → 6   9 → 2   10 → 2  10 → 8  10 → 1 
-sample_(pa(10, m = 3, algorithm = "bag"), simplified())
-#> ── <igraph> Barabasi graph ────────────────────────────────────────── 8a40389 ──
+sample_(pa(10, m = 3, algorithm = "bag", directed = TRUE), simplified())
+#> ── <igraph> Barabasi graph ────────────────────────────────────────── b81eed7 ──
 #> ℹ directed
 #> ℹ 10 vertices · 13 edges
 #> 

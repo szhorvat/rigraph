@@ -111,9 +111,14 @@ kept within the bounds of the rectangle of the layout.
 [`layout_davidson_harel()`](https://igraph.org/c/html/1.0.1/igraph-Layout.html#igraph_layout_davidson_harel),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`density()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_density),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -171,7 +176,7 @@ g_2 <- make_lattice(c(8, 3)) + edges(1, 8, 9, 16, 17, 24)
 plot(g_2, layout = layout_with_dh)
 
 
-g_3 <- make_empty_graph(n = 70)
+g_3 <- make_empty_graph(n = 70, directed = TRUE)
 plot(g_3, layout = layout_with_dh)
 
 

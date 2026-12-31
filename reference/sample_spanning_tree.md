@@ -6,7 +6,7 @@ randomly and uniformly, using loop-erased random walks.
 ## Usage
 
 ``` r
-sample_spanning_tree(graph, ..., vertex = 0)
+sample_spanning_tree(graph, ..., vertex = NULL)
 ```
 
 ## Arguments
@@ -23,11 +23,13 @@ sample_spanning_tree(graph, ..., vertex = 0)
 - vertex:
 
   When the graph is disconnected, this argument specifies how to handle
-  the situation. When the argument is zero (the default), the sampling
-  will be performed component-wise, and the result will be a spanning
-  forest. When the argument contains a vertex ID, only the component
+  the situation. When `NULL` (the default), the sampling will be
+  performed component-wise, and the result will be a spanning forest.
+  When the argument contains a single vertex, only the component
   containing the given vertex will be processed, and the result will be
-  a spanning tree of the component of the graph.
+  a spanning tree of the component of the graph. Before igraph 3.0.0,
+  `0` meant "no vertex"; it is still accepted, with a deprecation
+  warning.
 
 ## Value
 
@@ -40,8 +42,13 @@ extract the corresponding subgraph.
 [`random_spanning_tree()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_random_spanning_tree),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids)
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount)
 
 ## See also
 

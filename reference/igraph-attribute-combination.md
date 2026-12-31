@@ -166,7 +166,7 @@ Gabor Csardi <csardi.gabor@gmail.com>
 
 ``` r
 
-g <- make_graph(c(1, 2, 1, 2, 1, 2, 2, 3, 3, 4))
+g <- make_graph(c(1, 2, 1, 2, 1, 2, 2, 3, 3, 4), directed = TRUE)
 E(g)$weight <- 1:5
 
 ## print attribute values with the graph
@@ -176,7 +176,7 @@ igraph_options(print.edge.attributes = TRUE)
 
 ## new attribute is the sum of the old ones
 simplify(g, edge_attr_combine = "sum")
-#> ── <igraph> ───────────────────────────────────────────────────────── 6355b32 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 9494fbc ──
 #> ℹ directed · weighted
 #> ℹ 4 vertices · 3 edges
 #> 
@@ -188,7 +188,7 @@ simplify(g, edge_attr_combine = "sum")
 
 ## collect attributes into a string
 simplify(g, edge_attr_combine = toString)
-#> ── <igraph> ───────────────────────────────────────────────────────── 1dab8bc ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 9e5921f ──
 #> ℹ directed · weighted
 #> ℹ 4 vertices · 3 edges
 #> 
@@ -201,7 +201,7 @@ simplify(g, edge_attr_combine = toString)
 ## concatenate them into a vector, this creates a complex
 ## attribute
 simplify(g, edge_attr_combine = "concat")
-#> ── <igraph> ───────────────────────────────────────────────────────── 8e267b5 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 1a7d734 ──
 #> ℹ directed · weighted
 #> ℹ 4 vertices · 3 edges
 #> 
@@ -215,7 +215,7 @@ E(g)$name <- letters[seq_len(ecount(g))]
 
 ## both attributes are collected into strings
 simplify(g, edge_attr_combine = toString)
-#> ── <igraph> ───────────────────────────────────────────────────────── b83d94e ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 9127667 ──
 #> ℹ directed · weighted
 #> ℹ 4 vertices · 3 edges
 #> 
@@ -230,7 +230,7 @@ simplify(g, edge_attr_combine = list(
   weight = function(x) length(x) / sum(1 / x),
   name = "ignore"
 ))
-#> ── <igraph> ───────────────────────────────────────────────────────── 999735b ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 292ae20 ──
 #> ℹ directed · weighted
 #> ℹ 4 vertices · 3 edges
 #> 

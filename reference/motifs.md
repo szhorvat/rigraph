@@ -81,18 +81,18 @@ Other graph motifs:
 ## Examples
 
 ``` r
-g <- sample_pa(100)
+g <- sample_pa(100, directed = TRUE)
 motifs(g, 3)
-#>  [1]  NA  NA 256  NA  86   0   0   0   0   0   0   0   0   0   0   0
+#>  [1]  NA  NA 306  NA  79   0   0   0   0   0   0   0   0   0   0   0
 count_motifs(g, 3)
-#> [1] 342
+#> [1] 385
 sample_motifs(g, 3)
-#> [1] 10
+#> [1] 230
 
 # Using callback to stop search after finding 5 motifs
 count <- 0
 motifs(g, 3, callback = function(vids, isoclass) {
   count <<- count + 1
-  count < 5  # stop after 5 motifs
+  count >= 5 # returning TRUE stops the search
 })
 ```

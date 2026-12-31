@@ -78,7 +78,8 @@ transitivity(
 
   Optional weights for weighted transitivity. It is ignored for other
   transitivity measures. If it is `NULL` (the default) and the graph has
-  a `weight` edge attribute, then it is used automatically.
+  a `weight` edge attribute, then it is used automatically. Set this to
+  `NA` to ignore the `weight` edge attribute.
 
 - isolates:
 
@@ -132,9 +133,14 @@ with the `collapse` mode first.
 [`transitivity_local_undirected()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_transitivity_local_undirected),
 [`transitivity_undirected()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_transitivity_undirected),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 

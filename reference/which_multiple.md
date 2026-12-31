@@ -70,11 +70,14 @@ original multiplicity as an edge attribute.
 
 [`is_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_is_multiple),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
 [`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
 [`is_loop()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_is_loop),
 [`has_loop()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_loop),
 [`count_loops()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_loops)
@@ -119,7 +122,7 @@ Gabor Csardi <csardi.gabor@gmail.com>
 ``` r
 
 # Loops
-g <- make_graph(c(1, 1, 2, 2, 3, 3, 4, 5))
+g <- make_graph(c(1, 1, 2, 2, 3, 3, 4, 5), directed = TRUE)
 any_loop(g)
 #> [1] TRUE
 which_loop(g)
@@ -128,33 +131,33 @@ count_loops(g)
 #> [1] 3
 
 # Multiple edges
-g <- sample_pa(10, m = 3, algorithm = "bag")
+g <- sample_pa(10, m = 3, algorithm = "bag", directed = TRUE)
 any_multiple(g)
 #> [1] TRUE
 which_multiple(g)
-#>  [1] FALSE  TRUE  TRUE FALSE  TRUE FALSE FALSE  TRUE  TRUE FALSE  TRUE  TRUE
-#> [13] FALSE  TRUE  TRUE FALSE FALSE  TRUE FALSE  TRUE  TRUE FALSE FALSE FALSE
-#> [25] FALSE  TRUE  TRUE
+#>  [1] FALSE  TRUE  TRUE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE
+#> [13] FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE  TRUE FALSE FALSE  TRUE
+#> [25] FALSE FALSE FALSE
 count_multiple(g)
-#>  [1] 3 3 3 2 2 1 3 3 3 3 3 3 3 3 3 2 1 2 3 3 3 1 1 1 3 3 3
+#>  [1] 3 3 3 2 2 1 2 2 1 1 2 2 1 2 2 2 1 2 2 1 2 2 1 2 1 1 1
 which_multiple(simplify(g))
 #>  [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
-#> [13] FALSE
+#> [13] FALSE FALSE FALSE FALSE FALSE FALSE
 all(count_multiple(simplify(g)) == 1)
 #> [1] TRUE
 
 # Direction of the edge is important
-which_multiple(make_graph(c(1, 2, 2, 1)))
+which_multiple(make_graph(c(1, 2, 2, 1), directed = TRUE))
 #> [1] FALSE FALSE
 which_multiple(make_graph(c(1, 2, 2, 1), dir = FALSE))
 #> [1] FALSE  TRUE
 
 # Remove multiple edges but keep multiplicity
-g <- sample_pa(10, m = 3, algorithm = "bag")
+g <- sample_pa(10, m = 3, algorithm = "bag", directed = TRUE)
 E(g)$weight <- count_multiple(g)
 g <- simplify(g, edge_attr_combine = list(weight = "min"))
 any(which_multiple(g))
 #> [1] FALSE
 E(g)$weight
-#>  [1] 3 3 2 1 3 1 1 1 2 1 1 1 1 2 1 2 1
+#>  [1] 3 3 2 1 2 1 3 2 1 1 1 1 1 1 1 1 1 1
 ```

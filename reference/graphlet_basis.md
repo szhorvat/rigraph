@@ -33,7 +33,9 @@ graphlets(graph, ..., weights = NULL, n_iter = 1000)
 
   Edge weights. If the graph has a `weight` edge attribute and this
   argument is `NULL` (the default), then the `weight` edge attribute is
-  used.
+  used. The graphlet functions require weights: unlike in most other
+  functions, `NA` is an error, and so is `NULL` for a graph without a
+  `weight` edge attribute.
 
 - cliques:
 
@@ -87,10 +89,15 @@ perform them individually: `graphlet_basis()` and `graphlet_proj()`.
 ## Related documentation in the C library
 
 [`graphlets_candidate_basis()`](https://igraph.org/c/html/1.0.1/igraph-Graphlets.html#igraph_graphlets_candidate_basis),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
 [`graphlets_project()`](https://igraph.org/c/html/1.0.1/igraph-Graphlets.html#igraph_graphlets_project),
 [`graphlets()`](https://igraph.org/c/html/1.0.1/igraph-Graphlets.html#igraph_graphlets)
 
@@ -107,7 +114,7 @@ D2[3:5, 3:5] <- 3
 D3[2:5, 2:5] <- 1
 
 g <- simplify(graph_from_adjacency_matrix(D1 + D2 + D3,
-  mode = "undirected", weighted = TRUE
+  mode = "undirected", weighted = TRUE, loops = "none"
 ))
 V(g)$color <- "white"
 E(g)$label <- E(g)$weight

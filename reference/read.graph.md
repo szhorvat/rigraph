@@ -29,8 +29,14 @@ read.graph(
 
   Character constant giving the file format. Right now `edgelist`,
   `pajek`, `ncol`, `lgl`, `graphml`, `dimacs`, `graphdb`, `gml` and `dl`
-  are supported, the default is `edgelist`. As of igraph 0.4 this
-  argument is case insensitive.
+  are supported. This argument is case insensitive. If `format` is not
+  given, it is guessed from the extension of `file`: `.graphml` is read
+  as `graphml`, `.gml` as `gml`, `.net` as `pajek` and `.dl` as `dl`,
+  regardless of case. Any other file and a connection are read as
+  `edgelist`. Compressed files, such as `.graphml.gz`, are not
+  recognised: decompress them first. URLs with a query string, such as
+  `https://example.com/x.graphml?raw=1`, are not recognised either and
+  are read as `edgelist`: pass `format` explicitly.
 
 - ...:
 
@@ -38,6 +44,9 @@ read.graph(
 
 ## Related documentation in the C library
 
+[`read_graph_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_edgelist),
+[`read_graph_ncol()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_ncol),
+[`read_graph_lgl()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_lgl),
 [`read_graph_pajek()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_pajek),
 [`read_graph_graphml()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_graphml),
 [`read_graph_gml()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_gml),
@@ -45,5 +54,10 @@ read.graph(
 [`read_graph_graphdb()`](https://igraph.org/c/html/1.0.1/igraph-Foreign.html#igraph_read_graph_graphdb),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)

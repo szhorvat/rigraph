@@ -45,7 +45,8 @@ closeness(
   Optional positive weight vector for calculating weighted closeness. If
   the graph has a `weight` edge attribute, then this is used by default.
   Weights are used for calculating weighted shortest paths, so they are
-  interpreted as distances.
+  interpreted as distances. Set this to `NA` to ignore the `weight` edge
+  attribute.
 
 - normalized:
 
@@ -93,9 +94,14 @@ disconnected graphs, consider using the harmonic centrality with
 
 [`closeness_cutoff()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_closeness_cutoff),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -127,7 +133,7 @@ Gabor Csardi <csardi.gabor@gmail.com>
 ``` r
 
 g <- make_ring(10)
-g2 <- make_star(10)
+g2 <- make_star(10, mode = "in")
 closeness(g)
 #>  [1] 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04 0.04
 closeness(g2, mode = "in")

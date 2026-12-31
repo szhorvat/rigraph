@@ -38,7 +38,10 @@ edge.betweenness(
   Optional positive weight vector for calculating weighted betweenness.
   If the graph has a `weight` edge attribute, then this is used by
   default. Weights are used to calculate weighted shortest paths, so
-  they are interpreted as distances.
+  they are interpreted as distances. Set this to `NA` to ignore the
+  `weight` edge attribute. See
+  [`is_weighted()`](https://r.igraph.org/reference/is_weighted.md) for
+  how igraph functions use `weights`.
 
 - cutoff:
 
@@ -48,7 +51,13 @@ edge.betweenness(
 ## Related documentation in the C library
 
 [`edge_betweenness_cutoff()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_edge_betweenness_cutoff),
+[`edge_betweenness_subset()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_edge_betweenness_subset),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)

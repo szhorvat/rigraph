@@ -42,7 +42,8 @@ average_local_efficiency(
 
   The edge weights. All edge weights must be non-negative; additionally,
   no edge weight may be NaN. If it is `NULL` (the default) and the graph
-  has a `weight` edge attribute, then it is used automatically.
+  has a `weight` edge attribute, then it is used automatically. Set this
+  to `NA` to ignore the `weight` edge attribute.
 
 - directed:
 
@@ -108,10 +109,15 @@ local efficiency above.
 ## Related documentation in the C library
 
 [`global_efficiency()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_global_efficiency),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
 [`local_efficiency()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_local_efficiency),
 [`average_local_efficiency()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_average_local_efficiency)
 

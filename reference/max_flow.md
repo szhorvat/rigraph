@@ -31,7 +31,9 @@ max_flow(graph, source, target, ..., capacity = NULL)
 
   Vector giving the capacity of the edges. If this is `NULL` (the
   default) then the `capacity` edge attribute is used. Note that the
-  `weight` edge attribute is not used by this function.
+  `weight` edge attribute is not used by this function. Capacities must
+  not be negative or `NaN`; a vector of only `NA` values means unit
+  capacities.
 
 ## Value
 
@@ -92,9 +94,14 @@ maximum flow is the flow of maximum value.
 
 [`maxflow()`](https://igraph.org/c/html/1.0.1/igraph-Flows.html#igraph_maxflow),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist)
 
 ## References
 
@@ -130,15 +137,15 @@ max_flow(g1, source = V(g1)["1"], target = V(g1)["2"])
 #> [1] 1 1 1 1 1 1
 #> 
 #> $cut
-#> ── <edge sequence> 2/6 · vertex names · from 84aca76 ───────────────────────────
+#> ── <edge sequence> 2/6 · vertex names · from 6296631 ───────────────────────────
 #> [1] 3 → 4  1 → 5 
 #> 
 #> $partition1
-#> ── <vertex sequence> 2/6 · named · from 84aca76 ────────────────────────────────
+#> ── <vertex sequence> 2/6 · named · from 6296631 ────────────────────────────────
 #> [1] 1 3
 #> 
 #> $partition2
-#> ── <vertex sequence> 4/6 · named · from 84aca76 ────────────────────────────────
+#> ── <vertex sequence> 4/6 · named · from 6296631 ────────────────────────────────
 #> [1] 4 5 6 2
 #> 
 #> $stats

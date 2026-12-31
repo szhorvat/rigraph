@@ -71,7 +71,9 @@ page_rank(
   used (even if the graph has a `weight` edge attribute. This function
   interprets edge weights as connection strengths. In the random surfer
   model, an edge with a larger weight is more likely to be selected by
-  the surfer.
+  the surfer. See
+  [`is_weighted()`](https://r.igraph.org/reference/is_weighted.md) for
+  how igraph functions use `weights`.
 
 - options:
 
@@ -126,9 +128,14 @@ performance increase at all.
 
 [`personalized_pagerank()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_personalized_pagerank),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -168,12 +175,12 @@ Tamas Nepusz <ntamas@gmail.com> and Gabor Csardi
 
 g <- sample_gnp(20, 5 / 20, directed = TRUE)
 page_rank(g)$vector
-#>  [1] 0.03605382 0.02104325 0.11077640 0.06184321 0.08101647 0.04547813
-#>  [7] 0.02425828 0.04130726 0.02604355 0.08312015 0.05936210 0.03962722
-#> [13] 0.05252843 0.02530426 0.07126653 0.03375620 0.06371624 0.05482663
-#> [19] 0.04368657 0.02498531
+#>  [1] 0.02735893 0.05129714 0.04772771 0.03593706 0.08539346 0.04769193
+#>  [7] 0.05386470 0.02327401 0.06149150 0.03968646 0.04458063 0.02513300
+#> [13] 0.03027618 0.09144425 0.07467256 0.09108754 0.02350943 0.06360622
+#> [19] 0.02234262 0.05962468
 
-g2 <- make_star(10)
+g2 <- make_star(10, mode = "in")
 page_rank(g2)$vector
 #>  [1] 0.49008499 0.05665722 0.05665722 0.05665722 0.05665722 0.05665722
 #>  [7] 0.05665722 0.05665722 0.05665722 0.05665722

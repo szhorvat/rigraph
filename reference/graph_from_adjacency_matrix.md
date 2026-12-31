@@ -11,9 +11,10 @@ graph_from_adjacency_matrix(
   ...,
   mode = c("directed", "undirected", "max", "min", "upper", "lower", "plus"),
   weighted = NULL,
-  diag = TRUE,
+  loops = c("twice", "once", "none"),
   add_colnames = NULL,
-  add_rownames = NA
+  add_rownames = NA,
+  diag = deprecated()
 )
 
 from_adjacency(
@@ -21,9 +22,10 @@ from_adjacency(
   ...,
   mode = c("directed", "undirected", "max", "min", "upper", "lower", "plus"),
   weighted = NULL,
-  diag = TRUE,
+  loops = c("twice", "once", "none"),
   add_colnames = NULL,
-  add_rownames = NA
+  add_rownames = NA,
+  diag = deprecated()
 )
 ```
 
@@ -56,10 +58,23 @@ from_adjacency(
   `TRUE` then a weighted graph is created and the name of the edge
   attribute will be `weight`. See also details below.
 
-- diag:
+- loops:
 
-  Logical, whether to include the diagonal of the matrix in the
-  calculation. If this is `FALSE` then the diagonal is zerod out first.
+  Character scalar, how to read the diagonal of the matrix in the modes
+  that create an undirected graph from both triangles, `"undirected"`,
+  `"max"` and `"min"`: `"twice"` (the default) reads a diagonal entry as
+  twice the number of loops, the convention in which the row sums are
+  the degrees, `"once"` reads it as the number of loops, and `"none"`
+  ignores the diagonal. With `"twice"`, an odd diagonal entry is an
+  error in an unweighted graph, and a weighted loop gets half the
+  diagonal entry as its weight. In the other modes, the diagonal entry
+  is the number of loops, or their weight, unless `loops = "none"`.
+  [`as_adjacency_matrix()`](https://r.igraph.org/reference/as_adjacency_matrix.md)
+  with the same `loops` gives the matrix back.
+
+  Before igraph 3.0.0, the diagonal was read as `"once"`; a warning,
+  given once per session, points this out when the matrix has a nonzero
+  diagonal in one of these modes and `loops` is not given.
 
 - add_colnames:
 
@@ -75,6 +90,14 @@ from_adjacency(
   Possible values the same as the previous argument. By default row
   names are not added. If ‘`add_rownames`’ and ‘`add_colnames`’ specify
   the same vertex attribute, then the former is ignored.
+
+- diag:
+
+  **\[superseded\]** Use `loops` instead. `TRUE` is `loops = "once"`,
+  `FALSE` is `loops = "none"`. `diag` still works without a warning, so
+  that code which must also run with igraph versions before 3.0.0, where
+  `loops` does not exist, can pass `diag = TRUE` to keep reading the
+  diagonal as the number of loops.
 
 ## Value
 
@@ -172,14 +195,16 @@ on the value of the `mode` argument:
 
 [`adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_adjacency),
 [`weighted_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_weighted_adjacency),
-[`create()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_create),
-[`empty()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_empty),
-[`famous()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_famous),
+[`sparse_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_sparse_adjacency),
+[`sparse_weighted_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_sparse_weighted_adjacency),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`simplify()`](https://igraph.org/c/html/1.0.1/igraph-Operators.html#igraph_simplify),
-[`is_simple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_is_simple),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
@@ -213,19 +238,22 @@ E(g2)$weight
 #>  [1] 3 5 5 3 4 3 1 5 2 4 4 4
 
 ## various modes for weighted graphs, with some tests
+## loops = "once": the diagonal holds the loop weights
 non_zero_sort <- function(x) sort(x[x != 0])
 adj_matrix <- matrix(runif(100), 10)
 adj_matrix[adj_matrix < 0.5] <- 0
 g3 <- graph_from_adjacency_matrix(
   (adj_matrix + t(adj_matrix)) / 2,
   weighted = TRUE,
-  mode = "undirected"
+  mode = "undirected",
+  loops = "once"
 )
 
 g4 <- graph_from_adjacency_matrix(
   adj_matrix,
   weighted = TRUE,
-  mode = "max"
+  mode = "max",
+  loops = "once"
 )
 expected_g4_weights <- non_zero_sort(
   pmax(adj_matrix, t(adj_matrix))[upper.tri(adj_matrix, diag = TRUE)]
@@ -237,7 +265,8 @@ all(expected_g4_weights == actual_g4_weights)
 g5 <- graph_from_adjacency_matrix(
   adj_matrix,
   weighted = TRUE,
-  mode = "min"
+  mode = "min",
+  loops = "once"
 )
 expected_g5_weights <- non_zero_sort(
   pmin(adj_matrix, t(adj_matrix))[upper.tri(adj_matrix, diag = TRUE)]
@@ -286,7 +315,7 @@ g9 <- graph_from_adjacency_matrix(
   adj_matrix,
   weighted = TRUE,
   mode = "plus",
-  diag = FALSE
+  loops = "none"
 )
 zero_diag <- function(x) {
   diag(x) <- 0
@@ -294,6 +323,21 @@ zero_diag <- function(x) {
 expected_g9_weights <- non_zero_sort((zero_diag(adj_matrix + t(adj_matrix)))[lower.tri(adj_matrix)])
 actual_g9_weights <- sort(E(g9)$weight)
 all(expected_g9_weights == actual_g9_weights)
+#> [1] TRUE
+
+## a loop of an undirected graph counts twice on the diagonal, as in degree()
+g_loop <- make_graph(c(1, 1, 1, 2), directed = FALSE)
+A <- as_adjacency_matrix(g_loop, sparse = FALSE, loops = "twice")
+A
+#>      [,1] [,2]
+#> [1,]    2    1
+#> [2,]    1    0
+rowSums(A) == degree(g_loop)
+#> [1] TRUE TRUE
+identical_graphs(
+  graph_from_adjacency_matrix(A, mode = "undirected", loops = "twice"),
+  g_loop
+)
 #> [1] TRUE
 
 ## row/column names
@@ -305,7 +349,7 @@ g10 <- graph_from_adjacency_matrix(
   add_rownames = "code"
 )
 summary(g10)
-#> ── <igraph> ───────────────────────────────────────────────────────── 1af5cc4 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 6cb6844 ──
 #> ℹ directed · named · weighted
 #> ℹ 10 vertices · 57 edges
 #> 

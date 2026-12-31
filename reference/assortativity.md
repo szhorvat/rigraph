@@ -123,10 +123,15 @@ undirected graphs.
 ## Related documentation in the C library
 
 [`assortativity()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_assortativity),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
 [`assortativity_nominal()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_assortativity_nominal),
 [`assortativity_degree()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_assortativity_degree)
 
@@ -151,6 +156,6 @@ assortativity_degree(sample_gnp(10000, 3 / 10000))
 #> [1] 0.0002666471
 
 # BA model, tends to be dissortative
-assortativity_degree(sample_pa(10000, m = 4))
+assortativity_degree(sample_pa(10000, m = 4, directed = TRUE))
 #> [1] -0.02572967
 ```

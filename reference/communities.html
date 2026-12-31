@@ -17,7 +17,7 @@ this class."><meta property="og:image" content="https://r.igraph.org/logo.png"><
 
     <a class="navbar-brand me-2" href="../index.html">igraph</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9061</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.99.99.9066</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -276,7 +276,12 @@ steps to make. The function gives an error message, if called with a
 non-hierarchical method.</p>
 <p><code><a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">as.dendrogram()</a></code> converts a hierarchical community structure to a
 <code>dendrogram</code> object. It only works for hierarchical methods, and gives
-an error message to others. See <code><a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">stats::dendrogram()</a></code> for details.</p>
+an error message to others. See <code><a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">stats::dendrogram()</a></code> for details.
+It also gives an error for <code><a href="cluster_leading_eigen.html">cluster_leading_eigen()</a></code> results:
+their merges join communities rather than vertices,
+so they cannot be drawn as a vertex dendrogram;
+use <code>membership()</code> or <code>cut_at()</code> for those.
+The same holds for <code><a href="https://rdrr.io/r/stats/as.hclust.html" class="external-link">stats::as.hclust()</a></code>, <code><a href="https://rdrr.io/pkg/ape/man/as.phylo.html" class="external-link">ape::as.phylo()</a></code> and <code><a href="plot_dendrogram.communities.html">plot_dendrogram()</a></code>.</p>
 <p><code><a href="https://rdrr.io/r/stats/as.hclust.html" class="external-link">stats::as.hclust()</a></code> is similar to <code><a href="https://rdrr.io/r/stats/dendrogram.html" class="external-link">as.dendrogram()</a></code>, but converts a
 hierarchical community structure to a <code>hclust</code> object.</p>
 <p><code><a href="https://rdrr.io/pkg/ape/man/as.phylo.html" class="external-link">ape::as.phylo()</a></code> converts a hierarchical community structure to a <code>phylo</code>
@@ -298,7 +303,7 @@ corresponding to the communities. It passes additional arguments to
     </div>
     <div class="section level2">
     <h2 id="related-documentation-in-the-c-library">Related documentation in the C library<a class="anchor" aria-label="anchor" href="#related-documentation-in-the-c-library"></a></h2>
-    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist" class="external-link"><code>get_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Community.html#igraph_le_community_to_membership" class="external-link"><code>le_community_to_membership()</code></a></p>
+    <p><a href="https://igraph.org/c/html/1.0.1/igraph-Community.html#igraph_community_to_membership" class="external-link"><code>community_to_membership()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist" class="external-link"><code>get_edgelist()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount" class="external-link"><code>vcount()</code></a>, <a href="https://igraph.org/c/html/1.0.1/igraph-Community.html#igraph_le_community_to_membership" class="external-link"><code>le_community_to_membership()</code></a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

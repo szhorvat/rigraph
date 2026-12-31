@@ -53,9 +53,9 @@ local_scan(
 - weighted:
 
   Logical, TRUE if the edge weights should be used for computation of
-  the scan statistic. If TRUE, the graph should be weighted. Note that
-  this argument is ignored if `FUN` is not `NULL`, `"ecount"` and
-  `"sumweights"`.
+  the scan statistic. If TRUE, the graph should be weighted, or
+  `weights` must be given. Note that this argument is ignored if `FUN`
+  is not `NULL`, `"ecount"` and `"sumweights"`.
 
 - mode:
 
@@ -77,9 +77,14 @@ local_scan(
 
 - weights:
 
-  Numeric vector, edge weights to use for the scan instead of the edge
-  attribute weight. If `NULL` (the default) the edge weight attribute is
-  used.
+  Numeric vector, edge weights to use for the scan instead of the
+  `weight` edge attribute. Unlike in most other functions, weights are
+  used only with `weighted = TRUE`, and ignored otherwise. If `NULL`
+  (the default) the `weight` edge attribute is used. If `NA`, the
+  weights are ignored, and the scan is unweighted even if
+  `weighted = TRUE`. See
+  [`is_weighted()`](https://r.igraph.org/reference/is_weighted.md) for
+  how igraph functions use `weights`.
 
 - ...:
 
@@ -124,8 +129,14 @@ in `graph_them`.
 [`local_scan_k_ecount()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_local_scan_k_ecount),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`induced_subgraph()`](https://igraph.org/c/html/1.0.1/igraph-Operators.html#igraph_induced_subgraph),
+[`neighborhood_graphs()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_neighborhood_graphs),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References

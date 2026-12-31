@@ -72,7 +72,8 @@ layout_with_kk(
   this is the opposite of
   [`layout_with_fr()`](https://r.igraph.org/reference/layout_with_fr.md),
   which produces shorter edges for larger weights. Weights must be
-  positive.
+  positive. The `weight` edge attribute is used by default, if present.
+  Set this to `NA` to ignore the `weight` edge attribute.
 
 - minx:
 
@@ -128,10 +129,17 @@ follows truthfully the original publication by Kamada and Kawai now.
 
 ## Related documentation in the C library
 
+[`layout_kamada_kawai_3d()`](https://igraph.org/c/html/1.0.1/igraph-Layout.html#igraph_layout_kamada_kawai_3d),
+[`layout_kamada_kawai()`](https://igraph.org/c/html/1.0.1/igraph-Layout.html#igraph_layout_kamada_kawai),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 

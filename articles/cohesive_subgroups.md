@@ -46,11 +46,11 @@ clique_num(karate)
 #> [1] 5
 largest_cliques(karate)
 #> [[1]]
-#> ── <vertex sequence> 5/34 · from 1a7db70 ───────────────────────────────────────
+#> ── <vertex sequence> 5/34 · from a0909c7 ───────────────────────────────────────
 #> [1] 2 1 4 3 8
 #> 
 #> [[2]]
-#> ── <vertex sequence> 5/34 · from 1a7db70 ───────────────────────────────────────
+#> ── <vertex sequence> 5/34 · from a0909c7 ───────────────────────────────────────
 #> [1]  2  1  4  3 14
 ```
 
@@ -133,7 +133,7 @@ at least `k`:
 
 core4 <- induced_subgraph(karate, V(karate)[core >= 4])
 core4
-#> ── <igraph> Zachary ───────────────────────────────────────────────── 8fb79de ──
+#> ── <igraph> Zachary ───────────────────────────────────────────────── aea5451 ──
 #> ℹ undirected
 #> ℹ 10 vertices · 25 edges
 #> 
@@ -168,14 +168,12 @@ finds the hierarchy of k-cohesive groups:
 blocks <- cohesive_blocks(karate)
 blocks
 #> Cohesive block structure:
-#> B-1         c 1, n 34
-#> '- B-2      c 2, n 28   oooo...ooo ..oooo.ooo oooooooooo oooo 
-#>    '- B-4   c 4, n  5   oooo...o.. .......... .......... .... 
-#>    '- B-5   c 3, n  7   ooo.....o. .......... .......... o.oo 
-#>    '- B-7   c 4, n  5   oooo...... ...o...... .......... .... 
-#>    '- B-8   c 3, n 10   ..o....... .......... ...ooo.ooo .ooo 
-#> '- B-3      c 2, n  6   o...ooo... o.....o... .......... .... 
-#>    '- B-6   c 3, n  5   o...ooo... o......... .......... ....
+#> B-1            c 1, n 34
+#> '- B-2         c 2, n 28   oooo...ooo ..oooo.ooo oooooooooo oooo 
+#>    '- B-4      c 3, n 18   oooo...oo. ...o.....o ...ooo.ooo oooo 
+#>       '- B-6   c 4, n 10   oooo...oo. ...o...... .......... o.oo 
+#> '- B-3         c 2, n  6   o...ooo... o.....o... .......... .... 
+#>    '- B-5      c 3, n  5   o...ooo... o......... .......... ....
 ```
 
 Each line is a block: its ID, its cohesion, the number of vertices, and
@@ -191,7 +189,7 @@ blocks on top of the network:
 ``` r
 
 cohesion(blocks)
-#> [1] 1 2 2 4 3 3 4 3
+#> [1] 1 2 2 3 3 4
 plot(blocks, karate, layout = xy, vertex.size = 10, vertex.label.cex = 0.8)
 ```
 
@@ -238,14 +236,14 @@ Patterns that are not connected are reported as `NA`.
 motifs(karate, size = 3)
 #> [1]  NA  NA 393  45
 graph_from_isomorphism_class(size = 3, number = 2, directed = FALSE)
-#> ── <igraph> ───────────────────────────────────────────────────────── 1ec7f10 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── ee5b18f ──
 #> ℹ undirected
 #> ℹ 3 vertices · 2 edges
 #> 
 #> ── Edges ───────────────────────────────────────────────────────────────────────
 #> [1] 1 ─ 3  1 ─ 2
 graph_from_isomorphism_class(size = 3, number = 3, directed = FALSE)
-#> ── <igraph> ───────────────────────────────────────────────────────── 9d298c0 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── d1b7c9e ──
 #> ℹ undirected
 #> ℹ 3 vertices · 3 edges
 #> 

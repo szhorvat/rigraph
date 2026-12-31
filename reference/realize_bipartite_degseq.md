@@ -54,7 +54,9 @@ realize_bipartite_degseq(
 
 ## Value
 
-The new graph object.
+The new graph object. Its `type` vertex attribute is `FALSE` for the
+vertices of the first partition and `TRUE` for the second, as in
+[`make_bipartite_graph()`](https://r.igraph.org/reference/make_bipartite_graph.md).
 
 ## Details
 
@@ -88,6 +90,6 @@ to create a not necessarily bipartite graph.
 
 ``` r
 g <- realize_bipartite_degseq(c(3, 3, 2, 1, 1), c(2, 2, 2, 2, 2))
-degree(g)
+degree(g, mode = "all")
 #>  [1] 3 3 2 1 1 2 2 2 2 2
 ```

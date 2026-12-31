@@ -36,15 +36,15 @@ farthest_vertices(
 - unconnected:
 
   Logical, what to do if the graph is unconnected. If FALSE, the
-  function will return a number that is one larger the largest possible
-  diameter, which is always the number of vertices. If TRUE, the
-  diameters of the connected components will be calculated and the
-  largest one will be returned.
+  diameter is `Inf`, and `get_diameter()` and `farthest_vertices()`
+  return no vertices. If TRUE, the diameters of the connected components
+  will be calculated and the largest one will be returned.
 
 - weights:
 
   Optional positive weight vector for calculating weighted distances. If
   the graph has a `weight` edge attribute, then this is used by default.
+  Set this to `NA` to ignore the `weight` edge attribute.
 
 ## Value
 
@@ -59,6 +59,10 @@ A numeric constant for `diameter()`, a numeric vector for
 
   Their distance.
 
+If no pair of vertices exists (the null graph, or a disconnected graph
+with `unconnected = FALSE`), `vertices` is empty and `distance` equals
+`diameter()` (`NaN` or `Inf`).
+
 ## Details
 
 The diameter is calculated by using a breadth-first search like method.
@@ -72,10 +76,15 @@ connected by the diameter path.
 
 ## Related documentation in the C library
 
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
 
@@ -110,11 +119,11 @@ E(g)$weight <- sample(seq_len(ecount(g)))
 diameter(g)
 #> [1] 27
 get_diameter(g)
-#> ── <vertex sequence> 5/10 · from 0f1ba90 ───────────────────────────────────────
+#> ── <vertex sequence> 5/10 · from 6b6390a ───────────────────────────────────────
 #> [1]  1 10  9  8  7
 diameter(g, weights = NA)
 #> [1] 5
 get_diameter(g, weights = NA)
-#> ── <vertex sequence> 6/10 · from 0f1ba90 ───────────────────────────────────────
+#> ── <vertex sequence> 6/10 · from 6b6390a ───────────────────────────────────────
 #> [1] 1 2 3 4 5 6
 ```

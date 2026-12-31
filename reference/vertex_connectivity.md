@@ -38,13 +38,16 @@ cohesion(x, checks = TRUE, ...)
 
 - checks:
 
-  Logical. Whether to check that the graph is connected and also the
-  degree of the vertices. If the graph is not (strongly) connected then
-  the connectivity is obviously zero. Otherwise if the minimum degree is
-  one then the vertex connectivity is also one. It is a good idea to
-  perform these checks, as they can be done quickly compared to the
-  connectivity calculation itself. They were suggested by Peter McMahan,
-  thanks Peter.
+  Logical. Whether to check if the graph is connected or complete and
+  also the degree of the vertices. If the graph is not (strongly)
+  connected then the connectivity is obviously zero. Otherwise if the
+  minimum degree is one then the vertex connectivity is also one. If the
+  graph is complete, the connectivity is the number of vertices minus
+  one. If a (strongly) connected graph can be disconnected by removing a
+  single vertex, the connectivity is one. It is a good idea to perform
+  these checks, as they can be done quickly compared to the connectivity
+  calculation itself. They were suggested by Peter McMahan, thanks
+  Peter.
 
 ## Value
 
@@ -120,20 +123,20 @@ Gabor Csardi <csardi.gabor@gmail.com>
 
 ``` r
 
-g <- sample_pa(100, m = 1)
+g <- sample_pa(100, m = 1, directed = TRUE)
 g <- delete_edges(g, E(g)[100 %--% 1])
-g2 <- sample_pa(100, m = 5)
+g2 <- sample_pa(100, m = 5, directed = TRUE)
 g2 <- delete_edges(g2, E(g2)[100 %--% 1])
 vertex_connectivity(g, 100, 1)
 #> [1] 1
 vertex_connectivity(g2, 100, 1)
-#> [1] 5
+#> [1] 4
 vertex_disjoint_paths(g2, 100, 1)
-#> [1] 5
+#> [1] 4
 
 g <- sample_gnp(50, 5 / 50)
 g <- as_directed(g)
-g <- induced_subgraph(g, subcomponent(g, 1))
+g <- induced_subgraph(g, subcomponent(g, 1, mode = "all"))
 cohesion(g)
-#> [1] 2
+#> [1] 1
 ```

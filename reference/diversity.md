@@ -22,7 +22,9 @@ diversity(graph, ..., weights = NULL, vertices = NULL)
 
   `NULL`, or the vector of edge weights to use for the computation. If
   `NULL`, then the ‘weight’ attibute is used. Note that this measure is
-  not defined for unweighted graphs.
+  not defined for unweighted graphs. Unlike in most other functions,
+  `NA` is an error, and so is `NULL` for a graph without a `weight` edge
+  attribute.
 
 - vertices:
 
@@ -48,9 +50,14 @@ For vertices with degree less than two the function returns `NaN`.
 
 [`diversity()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_diversity),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 

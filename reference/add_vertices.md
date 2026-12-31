@@ -1,7 +1,10 @@
 # Add vertices to a graph
 
 If attributes are supplied, and they are not present in the graph, their
-values for the original vertices of the graph are set to `NA`.
+values for the original vertices of the graph are set to `NA` for atomic
+attributes and `NULL` for list attributes. Attributes that are present
+in the graph but not supplied are set to `NA` for the new vertices, also
+if they are list attributes.
 
 ## Usage
 
@@ -70,7 +73,7 @@ Other functions for manipulating graph structure:
 ## Examples
 
 ``` r
-g <- make_empty_graph() %>%
+g <- make_empty_graph(directed = TRUE) %>%
   add_vertices(3, color = "red") %>%
   add_vertices(2, color = "green") %>%
   add_edges(c(
@@ -80,7 +83,7 @@ g <- make_empty_graph() %>%
     4, 5
   ))
 g
-#> ── <igraph> ───────────────────────────────────────────────────────── 83fb593 ──
+#> ── <igraph> ───────────────────────────────────────────────────────── 292af8c ──
 #> ℹ directed
 #> ℹ 5 vertices · 4 edges
 #> 
@@ -90,7 +93,7 @@ g
 #> ── Edges ───────────────────────────────────────────────────────────────────────
 #> [1] 1 → 2  2 → 3  3 → 4  4 → 5 
 V(g)[[]]
-#> ── <vertex sequence> 5/5 · from 83fb593 ────────────────────────────────────────
+#> ── <vertex sequence> 5/5 · from 292af8c ────────────────────────────────────────
 #>   color
 #> 1   red
 #> 2   red

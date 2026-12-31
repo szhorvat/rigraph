@@ -6,7 +6,7 @@ vertex participates in, weighting them according to their size.
 ## Usage
 
 ``` r
-subgraph_centrality(graph, ..., diag = FALSE)
+subgraph_centrality(graph, ..., weights = NA, diag = FALSE)
 ```
 
 ## Arguments
@@ -19,11 +19,22 @@ subgraph_centrality(graph, ..., diag = FALSE)
 
   These dots are for future extensions and must be empty.
 
+- weights:
+
+  Numeric vector giving edge weights, `NULL` or `NA`. The default, `NA`,
+  ignores edge weights, unlike in most other functions. If it is `NULL`
+  and the graph has a `weight` edge attribute, then that attribute is
+  used. With weights, the calculation uses the weighted adjacency
+  matrix, so each closed walk counts with the product of the weights of
+  its edges. The vertex ranking is not invariant to scaling the weights.
+
 - diag:
 
   Logical, whether to include the diagonal of the adjacency matrix in
   the analysis. Giving `FALSE` here effectively eliminates the loops
-  edges from the graph before the calculation.
+  edges from the graph before the calculation. With `TRUE`, a loop
+  counts twice on the diagonal, as in
+  [`as_adjacency_matrix()`](https://r.igraph.org/reference/as_adjacency_matrix.md).
 
 ## Value
 
@@ -43,12 +54,17 @@ graphs.
 ## Related documentation in the C library
 
 [`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`get_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_adjacency),
 [`get_adjacency_sparse()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_adjacency_sparse),
-[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`has_loop()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_loop),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 

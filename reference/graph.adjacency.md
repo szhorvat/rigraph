@@ -46,19 +46,24 @@ graph.adjacency(
 
 - diag:
 
-  Logical, whether to include the diagonal of the matrix in the
-  calculation. If this is `FALSE` then the diagonal is zerod out first.
+  **\[superseded\]** Use `loops` instead. `TRUE` is `loops = "once"`,
+  `FALSE` is `loops = "none"`. `diag` still works without a warning, so
+  that code which must also run with igraph versions before 3.0.0, where
+  `loops` does not exist, can pass `diag = TRUE` to keep reading the
+  diagonal as the number of loops.
 
 ## Related documentation in the C library
 
 [`adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_adjacency),
 [`weighted_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_weighted_adjacency),
-[`create()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_create),
-[`empty()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_empty),
-[`famous()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_famous),
+[`sparse_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_sparse_adjacency),
+[`sparse_weighted_adjacency()`](https://igraph.org/c/html/1.0.1/igraph-Generators.html#igraph_sparse_weighted_adjacency),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`simplify()`](https://igraph.org/c/html/1.0.1/igraph-Operators.html#igraph_simplify),
-[`is_simple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_is_simple),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)

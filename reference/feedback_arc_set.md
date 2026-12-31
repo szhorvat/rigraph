@@ -29,7 +29,8 @@ feedback_arc_set(
   Potential edge weights. If the graph has an edge attribute called
   ‘`weight`’, and this argument is `NULL`, then the edge attribute is
   used automatically. The goal of the feedback arc set problem is to
-  find a feedback arc set with the smallest total weight.
+  find a feedback arc set with the smallest total weight. Set this to
+  `NA` to ignore the `weight` edge attribute.
 
 - algorithm:
 
@@ -58,9 +59,14 @@ every connected component is a tree).
 
 [`feedback_arc_set()`](https://igraph.org/c/html/1.0.1/igraph-Cycles.html#igraph_feedback_arc_set),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
-[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount)
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist)
 
 ## References
 
@@ -111,9 +117,9 @@ Graph cycles:
 
 g <- sample_gnm(20, 40, directed = TRUE)
 feedback_arc_set(g)
-#> ── <edge sequence> 6/40 · from cac71d6 ─────────────────────────────────────────
+#> ── <edge sequence> 6/40 · from 064ca0a ─────────────────────────────────────────
 #> [1] 6 → 15   6 → 19   9 → 15   11 → 3   16 → 10  17 → 5  
 feedback_arc_set(g, algorithm = "approx_eades")
-#> ── <edge sequence> 6/40 · from cac71d6 ─────────────────────────────────────────
+#> ── <edge sequence> 6/40 · from 064ca0a ─────────────────────────────────────────
 #> [1] 6 → 15   6 → 19   9 → 15   11 → 3   16 → 10  17 → 5  
 ```

@@ -65,8 +65,14 @@ A list with entries:
 [`local_scan_1_ecount()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_local_scan_1_ecount),
 [`local_scan_k_ecount()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_local_scan_k_ecount),
 [`induced_subgraph()`](https://igraph.org/c/html/1.0.1/igraph-Operators.html#igraph_induced_subgraph),
+[`neighborhood_graphs()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_neighborhood_graphs),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
@@ -94,22 +100,22 @@ tsg <- replicate(num_t - 1, P0, simplify = FALSE) %>%
 
 scan_stat(graphs = tsg, k = 1, tau = 4, ell = 2)
 #> $stat
-#>  [1]         NA         NA         NA         NA         NA         NA
-#>  [7]  2.1772230 -1.3965154 -1.1907310  1.1666264 -1.4886280 -0.3338725
-#> [13]  3.8585416 -0.7033550  2.4289339  0.2503616 -3.5355339 -0.1756169
-#> [19]  0.6029699 10.7384329
+#>  [1]          NA          NA          NA          NA          NA          NA
+#>  [7]  0.14727438 -0.20088101  6.92411899 -0.02438299 -1.17851130 -1.37500000
+#> [13]  6.37500000 -0.81186334 -1.19476663  0.16266603  0.65435018  6.74112328
+#> [19] -0.95448639  3.06294354
 #> 
 #> $arg_max_v
-#>  [1] NA NA NA NA NA NA  3 13 20  8 13  6  3  2  6 10 16  9  8 17
+#>  [1] NA NA NA NA NA NA 11  6  3  1 10  7 20 19  8  9  3  8  9 20
 #> 
 scan_stat(graphs = tsg, locality = "them", k = 1, tau = 4, ell = 2)
 #> $stat
-#>  [1]          NA          NA          NA          NA          NA          NA
-#>  [7] -1.16343816 -0.01121849 -0.63483011  1.87500000  0.23570226 -0.62500000
-#> [13]  0.87500000 -0.75000000  2.12500000  0.32141217 -3.93952161 -0.17147619
-#> [19]  3.38949385  5.52627748
+#>  [1]         NA         NA         NA         NA         NA         NA
+#>  [7]  0.8349365 -1.7829286  0.8485281  1.6070609 -2.7274119 -1.0398629
+#> [13]  4.2500000 -0.6442596 -0.6170890  0.8186904  1.1628827  2.6628827
+#> [19] -1.9025407  5.0499666
 #> 
 #> $arg_max_v
-#>  [1] NA NA NA NA NA NA 14  2  5 15 12  1  3  7  6 10 11  9 12 17
+#>  [1] NA NA NA NA NA NA 11  6  3 15  3  1 20 18 17  5  3  2  9 18
 #> 
 ```

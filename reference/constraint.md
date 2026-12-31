@@ -28,7 +28,8 @@ constraint(graph, vertices = NULL, ..., weights = NULL, nodes = deprecated())
 
   The weights of the edges. If this is `NULL` and there is a `weight`
   edge attribute this is used. If there is no such edge attribute all
-  edges will have the same weight.
+  edges will have the same weight. Set this to `NA` to ignore the
+  `weight` edge attribute.
 
 - nodes:
 
@@ -55,9 +56,14 @@ vertices, constraint is undefined.
 
 [`constraint()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_constraint),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -104,7 +110,7 @@ and Gabor Csardi <csardi.gabor@gmail.com>
 
 g <- sample_gnp(20, 5 / 20)
 constraint(g)
-#>  [1] 0.3580729 0.2582986 0.3077257 0.2836111 0.2619361 0.4029707 0.2479861
-#>  [8] 0.2151259 0.2933025       NaN 0.3196306 0.2417978 0.5000000 0.5000000
-#> [15] 0.2610552 0.1966916 0.3923611 0.3661024 0.2138487 0.6566840
+#>  [1] 0.2500000 0.3333333 0.3077257 0.1852009 0.3333333 0.3333333 0.2325781
+#>  [8] 0.3077257 0.2500000 0.3333333 0.3333333 0.2500000 0.1979167 0.2592009
+#> [15] 0.3333333 1.0000000 0.2628898 0.3333333 0.2349206 0.2592009
 ```

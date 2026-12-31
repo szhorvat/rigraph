@@ -93,7 +93,12 @@ algorithm.
 [`simplify_and_colorize()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_simplify_and_colorize),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
 [`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
 [`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## See also
@@ -139,7 +144,7 @@ Gabor Csardi <csardi.gabor@gmail.com>
 
 ``` r
 
-g <- make_graph(c(1, 2, 1, 2, 3, 3))
+g <- make_graph(c(1, 2, 1, 2, 3, 3), directed = TRUE)
 is_simple(g)
 #> [1] FALSE
 is_simple(simplify(g, remove_loops = FALSE))

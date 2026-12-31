@@ -55,7 +55,7 @@ knn(
   the function of the normal vertex degree. Weights are are used to
   calculate a weighted degree (also called
   [`strength()`](https://r.igraph.org/reference/strength.md)) instead of
-  the degree.
+  the degree. Set this to `NA` to ignore the `weight` edge attribute.
 
 - vids:
 
@@ -97,9 +97,14 @@ adjacency matrix and \\k_v\\ is the neighbors' degree, specified by
 
 [`avg_nearest_neighbor_degree()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_avg_nearest_neighbor_degree),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -152,8 +157,8 @@ knn(g)
 #> $knnk
 #> [1] NaN   2
 #> 
-g2 <- make_star(10)
-knn(g2)
+g2 <- make_star(10, mode = "in")
+knn(g2, mode = "all")
 #> $knn
 #>  [1] 1 9 9 9 9 9 9 9 9 9
 #> 
@@ -162,8 +167,8 @@ knn(g2)
 #> 
 
 # A scale-free one, try to plot 'knnk'
-g3 <- sample_pa(1000, m = 5)
-knn(g3)
+g3 <- sample_pa(1000, m = 5, directed = TRUE)
+knn(g3, mode = "all")
 #> $knn
 #>    [1]  14.926154  15.804348  13.437500  15.336700  16.507092  15.849817
 #>    [7]  25.950000  66.230769  16.280423  19.182432  24.094737  49.942857
@@ -545,9 +550,9 @@ knn(g4)
 #> 
 
 # A weighted graph
-g5 <- make_star(10)
+g5 <- make_star(10, mode = "in")
 E(g5)$weight <- seq(ecount(g5))
-knn(g5)
+knn(g5, mode = "all")
 #> $knn
 #>  [1] 1 9 9 9 9 9 9 9 9 9
 #> 

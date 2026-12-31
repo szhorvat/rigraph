@@ -48,6 +48,12 @@ is_isomorphic_to(
 ## Value
 
 Logical scalar, `TRUE` if the graphs are isomorphic.
+[`graph.isomorphic.vf2()`](https://r.igraph.org/reference/isomorphism_mapping.md)
+and
+[`graph.isomorphic.bliss()`](https://r.igraph.org/reference/isomorphism_mapping.md)
+also return one mapping between the vertices of the two graphs, and
+[`isomorphisms()`](https://r.igraph.org/reference/isomorphisms.md)
+returns all of them.
 
 ## ‘auto’ method
 
@@ -115,10 +121,15 @@ canonical forms are compared. Extra arguments:
 [`isomorphic()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_isomorphic),
 [`isomorphic_bliss()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_isomorphic_bliss),
 [`isomorphic_vf2()`](https://igraph.org/c/html/1.0.1/igraph-Isomorphism.html#igraph_isomorphic_vf2),
-[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -137,6 +148,7 @@ Other graph isomorphism:
 [`canonical_permutation()`](https://r.igraph.org/reference/canonical_permutation.md),
 [`count_isomorphisms()`](https://r.igraph.org/reference/count_isomorphisms.md),
 [`count_subgraph_isomorphisms()`](https://r.igraph.org/reference/count_subgraph_isomorphisms.md),
+[`graph.subisomorphic.lad()`](https://r.igraph.org/reference/isomorphism_mapping.md),
 [`graph_from_isomorphism_class()`](https://r.igraph.org/reference/graph_from_isomorphism_class.md),
 [`isomorphism_class()`](https://r.igraph.org/reference/isomorphism_class.md),
 [`isomorphisms()`](https://r.igraph.org/reference/isomorphisms.md),
@@ -147,8 +159,8 @@ Other graph isomorphism:
 
 ``` r
 # create some non-isomorphic graphs
-g1 <- graph_from_isomorphism_class(3, 10)
-g2 <- graph_from_isomorphism_class(3, 11)
+g1 <- graph_from_isomorphism_class(3, 10, directed = TRUE)
+g2 <- graph_from_isomorphism_class(3, 11, directed = TRUE)
 isomorphic(g1, g2)
 #> [1] FALSE
 

@@ -35,8 +35,11 @@ layout_with_drl(
 
 - seed:
 
-  A matrix with two columns, the starting coordinates for the vertices
-  is `use_seed` is `TRUE`. It is ignored otherwise. The default `NULL`
+  A matrix with one row per vertex and `dim` columns (two or three), the
+  starting coordinates for the vertices if `use_seed` is `TRUE`. It is
+  ignored otherwise. Coordinates must be finite and between -2000 and
+  2000 for a two dimensional layout, and between -100 and 100 for a
+  three dimensional one; other values are an error. The default `NULL`
   draws uniformly random starting coordinates.
 
 - options:
@@ -63,7 +66,7 @@ layout_with_drl(
 
 ## Value
 
-A numeric matrix with two columns.
+A numeric matrix with `dim` columns.
 
 ## Details
 
@@ -182,9 +185,14 @@ There are five pre-defined parameter settings as well, these are called
 ## Related documentation in the C library
 
 [`vcount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_vcount),
+[`get_all_eids_between()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_all_eids_between),
+[`count_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_count_multiple),
 [`get_eids()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_get_eids),
-[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount),
-[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges)
+[`has_multiple()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_has_multiple),
+[`get_edgelist()`](https://igraph.org/c/html/1.0.1/igraph-Structural.html#igraph_get_edgelist),
+[`is_directed()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_is_directed),
+[`edges()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_edges),
+[`ecount()`](https://igraph.org/c/html/1.0.1/igraph-Basic.html#igraph_ecount)
 
 ## References
 
@@ -210,7 +218,7 @@ dimensional version.
 
 ``` r
 
-g <- as_undirected(sample_pa(100, m = 1))
+g <- as_undirected(sample_pa(100, m = 1, directed = TRUE))
 l <- layout_with_drl(g, options = list(simmer.attraction = 0))
 plot(g, layout = l, vertex.size = 3, vertex.label = NA)
 
